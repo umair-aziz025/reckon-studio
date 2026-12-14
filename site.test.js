@@ -51,8 +51,7 @@ test('Reckon pages, content editor and form handling',async t=>{
       for(const person of db.team){
         const card=cards.find(c=>c.includes('<h2>'+person.title+'</h2>'))
         assert.ok(card?.includes(person.role),person.title)
-        const phone={'Muhammad Zain':'+923430525164','Maqbool Ahmed':'+923116980024'}[person.title]
-        assert.equal(card.match(/href="tel:([^"]+)"/)?.[1],phone)
+        assert.doesNotMatch(card,/tel:|\+92|line-phone|aria-label="Call /)
       }
       assert.match(html,/class="partners"/)
       assert.match(html,/class="cta"/)

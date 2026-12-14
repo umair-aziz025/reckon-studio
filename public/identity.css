@@ -74,8 +74,6 @@
 .role-photo .label{margin:0 0 12px;color:#f7e2bf}
 .role-photo h2{font-size:3.73vw;margin:0;letter-spacing:-.04em}
 .partner p{margin:1.55em 0 1.25em;max-width:53ch}
-.line-phone{display:inline-flex;gap:10px;align-items:center;color:var(--teal);padding-bottom:5px;border-bottom:1px solid #0a51546b;font-size:clamp(15px,1.11vw,23px)}
-.line-phone:hover{border-color:currentColor}
 
 /* Draw the elevation and reveal the invitation each time they enter. */
 .cta svg path{stroke-dashoffset:0;stroke-dasharray:none;transition:none}

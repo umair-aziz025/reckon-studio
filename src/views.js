@@ -70,7 +70,7 @@ ${approach}
 ${reviews.length?'<section><h2>Client reflections</h2>'+reviews.map(d=>copy(d.text)+label(d.title)).join('')+'</section>':''}
 ${journal(insights,esc,path)}`
 }else if(p==='/about')html=studioStory(studio,esc)+approach
-else if(p==='/team')html=profiles(team,contacts,esc)
+else if(p==='/team')html=profiles(team,esc)
 else if(p==='/projects')html=collection(projects,path,esc)
 else if(p==='/insights')html=journal(insights,esc,path,true)
 else if(p==='/services')html=serviceIndex(services,path,esc)

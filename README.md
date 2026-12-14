@@ -35,7 +35,7 @@ Visit /admin in a private window over HTTPS. The username is **studio**. Use the
 1. Select projects, services, insights, team or reviews. Expand an entry or choose New entry. All require a distinct name/title and description. Renaming changes page URLs.
 2. For a project, enter category, location, area if known, style, materials and scope. Set credit to Designed by Reckon, Constructed by Reckon or Designed and constructed by Reckon as appropriate. Choose Proposed, Under construction or Completed. Keep illustrative concepts flagged. Filters use the values on existing entries.
 3. Upload a JPEG, PNG or WebP up to 5 MB as cover. Add gallery images one at a time in viewing order, including paired before/after views where appropriate. Uploads are public immediately. Publish to attach them. Use a public Instagram reel/post, Facebook video or TikTok video permalink in the video field. Platform restrictions may prevent embedding.
-4. For team profiles use the name as title and role as designation. Set alt text to match each image. The contacts map in src/views.js ties phone numbers to names across profiles, forms and the footer. Update the map when renaming a contact. The home service highlights also use collection order.
+4. For team profiles use the name as title and role as designation. Set alt text to match each image. The contacts map in src/views.js ties phone numbers to names on the contact and consultation pages and in the footer. Team profiles omit phone numbers. Update the map when renaming a contact. The home service highlights also use collection order.
 5. For reviews use a consented attribution and the approved quote. The section stays hidden while empty. Select Publish changes and check the public page.
 
 ## Hosting and handover

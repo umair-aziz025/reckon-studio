@@ -3,8 +3,7 @@ const portal='M2 2H32C45 2 54 10 54 21C54 30 49 36 41 39L60 60H31V43A10 10 0 0 0
 export const monogram=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${portal}"/></svg>`
 export const favicon=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 76 76"><rect width="76" height="76" rx="13" fill="#102c29"/><path transform="translate(7 7)" fill="#f4dfb9" fill-rule="evenodd" d="${portal}"/></svg>`
 export const brand=`<a class="logo" aria-label="Reckon Architecture and Construction — Home" href="/">${monogram}<span>RECKON<small>Architecture &amp; Construction</small></span></a>`
-const phoneIcon='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4Q3 2 5 2H8L10 8L7 10Q9 15 14 17L16 14L22 16V19Q22 22 19 22C11 22 2 13 3 4Z"/></svg>'
-export function profiles(team,contacts,esc){
+export function profiles(team,esc){
  return `<section class="studio-team">
  <div class="team-intro">
  <div><small class="label">Our team · Mirpur, AJK</small>
@@ -13,13 +12,10 @@ export function profiles(team,contacts,esc){
  </div>
  <div class="partners">${team.map((person,i)=>{
   const image=person.image||'studio',alt=person.alt||'Studio design study'
-  const phone=contacts.get(person.title)
   return `<article class="partner">
    <div class="role-photo"><img ${i>=2?'loading="lazy"':''} src="/images/${encodeURIComponent(image)}.webp" alt="${esc(alt)}">
    <div><small class="label">${esc(person.role)}</small><h2>${esc(person.title)}</h2></div></div>
-   <div class="bio"><p>${esc(person.text)}</p>
-   ${phone?`<a class="line-phone" href="tel:${phone.replace(/[^+0-9]/g,'')}" aria-label="Call ${esc(person.title)}">${phoneIcon}${esc(phone)}</a>`:''}
-   </div>
+   <div class="bio"><p>${esc(person.text)}</p></div>
   </article>`
  }).join('')}</div>
  </section>`
