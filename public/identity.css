@@ -260,3 +260,10 @@
  .partner .label{font-size:10px;letter-spacing:.14em}
  .partner .label:before{width:22px}
 }
+
+/* Approved architectural identity, adapted for responsive navigation. */
+.logo.reckon-brand{gap:.48em;letter-spacing:.18em}
+.logo.reckon-brand svg{width:1.95em;height:1.55em;color:#ead3a8}
+.logo.reckon-brand>span{border-left:1px solid #e9d1a580;padding-left:.48em;line-height:1}
+.logo.reckon-brand small{font-weight:400;letter-spacing:.105em;margin-top:.5em}
+@media(max-width:740px){.logo.reckon-brand{gap:.3em;letter-spacing:.12em}.logo.reckon-brand>span{padding-left:.3em}.logo.reckon-brand svg{width:1.65em}.logo.reckon-brand small{letter-spacing:.04em}}

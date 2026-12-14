@@ -103,7 +103,7 @@ export const server=http.createServer(async(req,res)=>{
       res.setHeader('Cache-Control','public, max-age=86400')
       return send(200,read('public'+p),'font/ttf')
     }
-    if(['/style.css','/design.css','/editorial.css','/identity.css','/app.js','/editor.js'].includes(p))return send(200,read('public'+p),p.endsWith('css')?'text/css':'text/javascript')
+    if(['/style.css','/design.css','/editorial.css','/identity.css','/home-motion.css','/app.js','/editor.js'].includes(p))return send(200,read('public'+p),p.endsWith('css')?'text/css':'text/javascript')
     const id=p.match(/^\/images\/([a-z0-9-]+)\.webp$/)?.[1]
     if(id){
       const src=id.length===36?dir+'/'+id:'public'+p

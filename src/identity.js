@@ -1,8 +1,8 @@
-// The arch is a cutout, so the same mark works against photos and solid fills.
-const portal='M2 2H32C45 2 54 10 54 21C54 30 49 36 41 39L60 60H31V43A10 10 0 0 0 11 43V60H2ZM21 12V25H33A6.5 6.5 0 0 0 33 12Z'
-export const monogram=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${portal}"/></svg>`
-export const favicon=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 76 76"><rect width="76" height="76" rx="13" fill="#102c29"/><path transform="translate(7 7)" fill="#f4dfb9" fill-rule="evenodd" d="${portal}"/></svg>`
-export const brand=`<a class="logo" aria-label="Reckon Architecture and Construction — Home" href="/">${monogram}<span>RECKON<small>Architecture &amp; Construction</small></span></a>`
+// Vector adaptation of the approved architectural R logo.
+const portal='M108 101L88 99H67V31L59 38 57 37 44 51 48 53V67 53L55 46 56 47V99L46 100V63L36 58 23 72V104L4 109 23 106 56 102 79 101Z M34 68V102L27 103V75Z M39 2V48C48 28 65 15 83 15H90C102 15 108 25 108 38S98 55 93 55L74 56 110 101 140 104 106 67C121 61 129 49 129 34S117 2 97 2Z'
+export const monogram=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 112" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${portal}"/></svg>`
+export const favicon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="20" fill="#102c29"/><path transform="translate(8 24)" fill="#e9d1a5" fill-rule="evenodd" d="${portal}"/></svg>`
+export const brand=`<a class="logo reckon-brand" aria-label="Reckon Architecture and Construction — Home" href="/">${monogram}<span>RECKON<small>Architecture &amp; Construction</small></span></a>`
 export function profiles(team,esc){
  return `<section class="studio-team">
  <div class="team-intro">
