@@ -49,7 +49,7 @@ export function expertise(services,link,escape){
  }).join('')}</div></section>`
 }
 
-export const outline=`<svg viewBox="0 0 640 260" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-<path d="M0 234H630M35 240V115H231V44H510V234M210 37H530V48H210ZM400 48V234M410 234V130a43 43 0 0 1 86 0v104M453 87V60M233 110h163V58H233M38 120h358v13H38ZM57 234v-64a28 28 0 0 1 56 0v64M132 234v-64a28 28 0 0 1 56 0v64M206 234v-64a28 28 0 0 1 56 0v64M280 234v-64a28 28 0 0 1 56 0v64M350 133v101M510 140h80v94M530 234v-80h48v80"/>
+export const outline=`<svg class="gold-elevation" viewBox="0 0 640 260" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><defs><linearGradient id="elevation-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6528"/><stop offset=".48" stop-color="#c49a4e"/><stop offset="1" stop-color="#96702f"/></linearGradient></defs>
+<path pathLength="1" d="M0 234H630M35 240V115H231V44H510V234M210 37H530V48H210ZM400 48V234M410 234V130a43 43 0 0 1 86 0v104M453 87V60M233 110h163V58H233M38 120h358v13H38ZM57 234v-64a28 28 0 0 1 56 0v64M132 234v-64a28 28 0 0 1 56 0v64M206 234v-64a28 28 0 0 1 56 0v64M280 234v-64a28 28 0 0 1 56 0v64M350 133v101M510 140h80v94M530 234v-80h48v80"/>
 <path stroke-dasharray="3 5" d="M12 85H620M22 199H608M308 5V256M455 9V259M205 26V253"/>
-${Array.from({length:24},(_,i)=>'<path d="M'+(240+i*6.4)+' 58v52"/>').join('')}</svg>`
+${Array.from({length:24},(_,i)=>'<path pathLength="1" class="gold-slat" d="M'+(240+i*6.4)+' 58v52"/>').join('')}</svg>`

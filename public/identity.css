@@ -267,3 +267,19 @@
 .logo.reckon-brand>span{border-left:1px solid #e9d1a580;padding-left:.48em;line-height:1}
 .logo.reckon-brand small{font-weight:400;letter-spacing:.105em;margin-top:.5em}
 @media(max-width:740px){.logo.reckon-brand{gap:.3em;letter-spacing:.12em}.logo.reckon-brand>span{padding-left:.3em}.logo.reckon-brand svg{width:1.65em}.logo.reckon-brand small{letter-spacing:.04em}}
+
+/* Gold architectural ink: redraw every time the elevation enters the viewport. */
+.cta svg.gold-elevation{color:#a77c36;overflow:visible}
+.cta svg.gold-elevation path{stroke:url(#elevation-gold);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.cta svg.gold-elevation path:nth-of-type(2){stroke:#a98a53;stroke-width:.85;opacity:.65;stroke-dasharray:3 5}
+@media(prefers-reduced-motion:no-preference){
+ .cta.motion svg.gold-elevation:not(.playing){opacity:1}
+ .cta.motion svg.gold-elevation path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+ .cta.motion svg.gold-elevation path:nth-of-type(2){opacity:0}
+ .cta.motion svg.gold-elevation.playing path[pathLength]{animation:gold-draw 2.4s cubic-bezier(.35,.05,.25,1) both}
+ .cta.motion svg.gold-elevation.playing path:nth-of-type(2){animation:gold-guides .65s ease-out both}
+ .cta.motion svg.gold-elevation.playing .gold-slat{animation:gold-draw .85s 1.55s ease-out both}
+}
+@keyframes gold-draw{0%{stroke-dashoffset:1;filter:drop-shadow(0 0 2px #d6ad64)}100%{stroke-dashoffset:0;filter:none}}
+@keyframes gold-guides{from{opacity:0}to{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.cta svg.gold-elevation path{animation:none!important;stroke-dashoffset:0!important}.cta svg.gold-elevation{opacity:1!important}}

@@ -194,22 +194,19 @@ if('IntersectionObserver' in window){
  footerObserver.observe($('.studio-end'))
 }
 
-// The invitation replays independently of the one-time section reveals.
+// Replay the architectural elevation from either scroll direction.
 const invitation=$('.cta')
-if(invitation&&!calm.matches&&'IntersectionObserver' in window){
- invitation.classList.add('motion')
+if(invitation&&'IntersectionObserver' in window){
  const drawing=invitation.querySelector('svg')
- drawing.querySelectorAll('path').forEach((path,i)=>{
-  if(i!==1)path.setAttribute('pathLength','1')
-  if(i>1)path.style.setProperty('--start',(0.57+i*.024)+'s')
- })
+ const heading=invitation.querySelector('h2')
  const replay=new IntersectionObserver(entries=>{
   for(const entry of entries){
    if(!entry.isIntersecting)entry.target.classList.remove('playing')
-   else if(entry.intersectionRatio>=.1)entry.target.classList.add('playing')
+   else entry.target.classList.add('playing')
   }
- },{threshold:[0,.1,.5,1],rootMargin:'-70px 0px 0px'})
- replay.observe(invitation.querySelector('h2'))
+ },{threshold:0,rootMargin:'-70px 0px 0px 0px'})
+ invitation.classList.add('motion')
+ replay.observe(heading)
  replay.observe(drawing)
 }
 if($('.works')){
