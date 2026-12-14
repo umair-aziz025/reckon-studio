@@ -96,3 +96,6 @@
  .home-motion-ready [data-home-reveal]{opacity:1!important;transform:none!important;transition:none!important}
  .home-work-card img,.home-about img{transition:none!important}
 }
+
+/* Neutralize legacy .duo img:last-child absolute positioning inside new wrappers. */
+.home-about .about-primary img,.home-about .about-detail img{position:static;inset:auto;border:0;width:100%;height:auto;max-height:none}
