@@ -1,0 +1,49 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import db from './content.json' with {type:'json'}
+import {randomUUID} from 'node:crypto'
+test('Reckon pages, content editor and form handling',async t=>{
+  const dir=mkdtempSync(tmpdir()+'/reckon-')
+  process.env.DATA_DIR=dir
+  process.env.ADMIN_PASSWORD=randomUUID()
+  delete process.env.RESEND_API_KEY
+  const {server}=await import('./server.js')
+  const {routes,base}=await import('./src/views.js')
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  t.after(()=>{server.close();rmSync(dir,{recursive:true})})
+  const get=(path,options)=>fetch('http://127.0.0.1:'+server.address().port+path,options)
+  const paths=routes(db)
+  assert.equal(db.services.length,13)
+  assert(paths.includes('/services/interior-design'))
+  assert(paths.includes('/services/turnkey-solutions'))
+  const assets=new Set()
+  for(const p of paths){
+    const r=await get(p)
+    assert.equal(r.status,200,p)
+    const html=await r.text()
+    assert.match(html,/<title>.+<\/title>/)
+    if(p==='/')assert.match(html,/<h3>Finishing &amp; Handover/)
+    if(p==='/services/interior-design')assert.match(html,/Our interior design services/)
+    for(const [,link] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g))assets.add(link)
+  }
+  for(const p of [...assets,'/robots.txt','/sitemap.xml'])assert.equal((await get(p)).status,200,p)
+  assert.equal((await get('/admin')).status,401)
+  const headers={origin:base,authorization:'Basic '+Buffer.from('studio:'+process.env.ADMIN_PASSWORD).toString('base64')}
+  assert.equal((await get('/admin',{headers})).status,200)
+  const post=(path,body,headers)=>get(path,{method:'POST',headers,body})
+  assert.equal((await post('/admin/content','{}',{...headers,origin:'https://invalid.example'})).status,403)
+  assert.equal((await post('/admin/content',JSON.stringify(db),headers)).status,200)
+  const form=new FormData()
+  const submit=()=>post('/inquiry',form,{origin:base})
+  assert.equal((await submit()).status,400)
+  for(const name of ['Request','Full name','Project location','Required service','Project type','Description'])form.set(name,'Example')
+  form.set('Phone / WhatsApp','0123456789')
+  form.set('Email','test@example.org')
+  form.set('reference',new Blob(['bad']),'invalid.pdf')
+  assert.equal((await submit()).status,400)
+  form.delete('reference')
+  assert.equal((await submit()).status,503)
+  console.log(paths.length,'pages checked')
+})

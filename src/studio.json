@@ -1,0 +1,74 @@
+{
+  "why": [
+    {
+      "title": "Integrated Design & Construction",
+      "text": "Architectural planning, engineering and construction services under one roof."
+    },
+    {
+      "title": "Personalized Design Approach",
+      "text": "Every project is developed around the client\u2019s requirements, preferences, budget and lifestyle."
+    },
+    {
+      "title": "Practical Expertise",
+      "text": "Our designs consider not only visual appearance but also real-world construction, maintenance and long-term usability."
+    },
+    {
+      "title": "Attention to Detail",
+      "text": "From architectural proportions to material selection and finishing, we focus on the details that contribute to a successful project."
+    },
+    {
+      "title": "Professional Site Supervision",
+      "text": "We monitor construction progress and coordinate site activities to help maintain design intent and workmanship."
+    },
+    {
+      "title": "Transparent Communication",
+      "text": "We believe clients should remain informed and involved throughout their project\u2019s development."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Initial Consultation",
+      "text": "Understanding the client\u2019s vision, requirements, budget and project objectives."
+    },
+    {
+      "title": "Site Assessment",
+      "text": "Reviewing site conditions, dimensions, surroundings and project requirements."
+    },
+    {
+      "title": "Concept Development",
+      "text": "Developing initial architectural concepts and space planning solutions."
+    },
+    {
+      "title": "Design Development",
+      "text": "Refining layouts, elevations, materials and architectural details."
+    },
+    {
+      "title": "3D Visualization",
+      "text": "Presenting realistic visualizations to help clients understand the proposed design."
+    },
+    {
+      "title": "Technical Planning",
+      "text": "Preparing detailed architectural and engineering drawings required for execution."
+    },
+    {
+      "title": "Construction & Supervision",
+      "text": "Executing the approved design with coordinated site management and supervision."
+    },
+    {
+      "title": "Finishing & Handover",
+      "text": "Completing the finishing details, reviewing the work and handing over the project according to the agreed scope."
+    }
+  ],
+  "vision": "To become a trusted name in architecture, engineering and construction by creating innovative, functional and timeless spaces that reflect architectural excellence, quality craftsmanship and responsible construction practices.",
+  "mission": "Our mission is to deliver comprehensive architectural and construction solutions through thoughtful design, technical precision, transparent communication and professional execution.",
+  "values": [
+    "Design Excellence",
+    "Quality & Craftsmanship",
+    "Integrity & Transparency",
+    "Innovation & Creativity",
+    "Technical Precision",
+    "Client Satisfaction",
+    "Attention to Detail",
+    "Responsible Construction"
+  ]
+}

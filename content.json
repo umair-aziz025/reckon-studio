@@ -1,0 +1,199 @@
+{
+  "services": [
+    {
+      "title": "Architectural Design",
+      "text": "We develop architectural solutions that balance aesthetics, functionality and practical requirements. Our designs reflect the client’s vision while considering site conditions, space utilization and architectural character.",
+      "image": "brick"
+    },
+    {
+      "title": "Residential Architecture",
+      "text": "We design modern homes, luxury villas, contemporary residences and classical houses, creating personalized spaces that complement our clients’ lifestyles.",
+      "image": "court"
+    },
+    {
+      "title": "Commercial Architecture",
+      "text": "We provide architectural solutions for retail outlets, offices, commercial buildings and business spaces, focusing on functionality, customer experience and brand identity.",
+      "image": "shop"
+    },
+    {
+      "title": "Religious Architecture",
+      "text": "We design mosques and religious spaces that combine architectural beauty, cultural identity, functionality and a peaceful environment for worship.",
+      "image": "mosque"
+    },
+    {
+      "title": "Interior Design",
+      "text": "Our interior design services focus on creating comfortable, elegant and functional environments through thoughtful space planning, material selection, lighting, furniture layouts and finishing details.",
+      "image": "room"
+    },
+    {
+      "title": "Exterior & Elevation Design",
+      "text": "We create distinctive building elevations that reflect architectural character through carefully selected materials, proportions, textures, lighting and detailing.",
+      "image": "brick"
+    },
+    {
+      "title": "Structural Design & Engineering",
+      "text": "We develop engineering solutions with consideration for structural stability, safety, functionality and construction requirements.",
+      "image": "build"
+    },
+    {
+      "title": "3D Architectural Visualization",
+      "text": "We provide detailed architectural visualizations that allow clients to experience their proposed spaces before construction begins, helping them make informed design decisions.",
+      "image": "court"
+    },
+    {
+      "title": "Construction Services",
+      "text": "We undertake residential, commercial and religious construction projects with a focus on workmanship, material quality and professional execution.",
+      "image": "build"
+    },
+    {
+      "title": "Site Supervision",
+      "text": "Our site supervision services help ensure that construction progresses according to approved drawings, specifications and project requirements.",
+      "image": "site"
+    },
+    {
+      "title": "Project Management",
+      "text": "We coordinate different stages of a project, from initial planning and construction scheduling to execution and finishing.",
+      "image": "finishes"
+    },
+    {
+      "title": "Renovation & Remodeling",
+      "text": "We provide design and renovation solutions to improve existing residential and commercial spaces, enhancing their appearance, functionality and usability.",
+      "image": "kitchen"
+    },
+    {
+      "title": "Turnkey Solutions",
+      "text": "We offer integrated design and construction solutions, providing clients with coordinated support throughout the project lifecycle, from initial consultation to final handover.",
+      "image": "court"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Olive Court",
+      "image": "court",
+      "category": "Residential",
+      "style": "Contemporary courtyard house",
+      "text": "A family room opens across a pool to a shaded terrace. The upper floor looks back through a screen, giving bedrooms privacy without closing them off from the garden.",
+      "materials": "Pale limestone, patterned timber screens and linen",
+      "status": "Proposed",
+      "scope": "Concept study",
+      "location": "Mirpur, AJK (imagined setting)",
+      "credit": "Illustrative only",
+      "concept": true,
+      "gallery": [],
+      "video": ""
+    },
+    {
+      "title": "The Garden Room",
+      "image": "room",
+      "category": "Interior Design",
+      "style": "Contemporary vernacular",
+      "text": "A low sofa keeps the garden in view. The curved back of a single chair picks up the arch of the door, leaving the centre of the room open for family gatherings.",
+      "materials": "Handwoven wool, walnut and lime plaster",
+      "status": "Proposed",
+      "scope": "Concept study",
+      "location": "Mirpur, AJK (imagined setting)",
+      "credit": "Illustrative only",
+      "concept": true,
+      "gallery": [],
+      "video": ""
+    },
+    {
+      "title": "Brick Crescent",
+      "image": "brick",
+      "category": "Exterior & Elevation",
+      "style": "Regional modernism",
+      "text": "A sweeping stair draws visitors up from the courtyard. Deep openings leave room for planting to soften the edge of the brickwork.",
+      "materials": "Exposed brick and honed stone",
+      "status": "Proposed",
+      "scope": "Concept study",
+      "location": "Mirpur, AJK (imagined setting)",
+      "credit": "Illustrative only",
+      "concept": true,
+      "gallery": [],
+      "video": ""
+    },
+    {
+      "title": "Masjid Al Noor",
+      "image": "mosque",
+      "category": "Mosque & Religious",
+      "style": "Contemporary Islamic",
+      "text": "An arcade shades the walk from the entrance to the prayer hall. A single tree marks a quiet place to pause before entering.",
+      "materials": "Sand-coloured stone and dark timber doors",
+      "status": "Proposed",
+      "scope": "Concept study",
+      "location": "Mirpur, AJK (imagined setting)",
+      "credit": "Illustrative only",
+      "concept": true,
+      "gallery": [],
+      "video": ""
+    },
+    {
+      "title": "Atelier 47",
+      "image": "shop",
+      "category": "Commercial",
+      "style": "Minimal retail",
+      "text": "Clothing hangs along the perimeter, leaving a clear line of sight through the arch. Warm metalwork echoes the embroidery on display.",
+      "materials": "Brushed brass, textured plaster and travertine",
+      "status": "Proposed",
+      "scope": "Concept study",
+      "location": "Mirpur, AJK (imagined setting)",
+      "credit": "Illustrative only",
+      "concept": true,
+      "gallery": [],
+      "video": ""
+    },
+    {
+      "title": "The Walnut Kitchen",
+      "image": "kitchen",
+      "category": "Interior Design",
+      "style": "Warm minimalism",
+      "text": "Full-height cupboards gather the appliances along one wall. A broad island faces the garden so preparing dinner and chatting can share the same space.",
+      "materials": "Walnut veneer and veined marble",
+      "status": "Proposed",
+      "scope": "Concept study",
+      "location": "Mirpur, AJK (imagined setting)",
+      "credit": "Illustrative only",
+      "concept": true,
+      "gallery": [],
+      "video": ""
+    }
+  ],
+  "team": [
+    {
+      "title": "Muhammad Zain",
+      "role": "Architect",
+      "text": "Works with clients on layouts, architectural character and the relationship between a house and its site.",
+      "image": ""
+    },
+    {
+      "title": "Engr. Maqbool Ahmad",
+      "role": "Engineer",
+      "text": "Brings engineering and practical construction considerations into design and site coordination.",
+      "image": ""
+    }
+  ],
+  "reviews": [],
+  "insights": [
+    {
+      "title": "Plan the kitchen before choosing the stone",
+      "image": "kitchen",
+      "category": "Interiors",
+      "text": "Draw the route from the grocery bags to the fridge, then to the sink and worktop. Does anyone crossing the kitchen to reach the garden interrupt that route?\n\nMark the island on the floor with tape. Open the dishwasher and pull out a chair at the same time. Move the tape until both can happen comfortably. Now take those dimensions to the stone supplier.",
+      "video": ""
+    },
+    {
+      "title": "What to record before plastering",
+      "image": "build",
+      "category": "Construction",
+      "text": "Photograph each wall straight on while services are visible. Include the door frame or a corner as a reference and name the file by room and direction.\n\nKeep the photos beside the latest marked-up drawings and inspection records. Ask the site lead to document changes before the walls close. These records help future tradespeople understand what needs checking on site.",
+      "video": ""
+    },
+    {
+      "title": "Follow the afternoon light",
+      "image": "finishes",
+      "category": "Materials",
+      "text": "Take two finish samples into the room they are intended for. Stand wall finishes upright and lay floor finishes flat, next to each other.\n\nCompare them in morning light, late afternoon and under your chosen lamps. Look at the shadows as well as the highlights. A polished surface that feels quiet at noon can reflect glare directly into a seat later in the day.",
+      "video": ""
+    }
+  ]
+}
