@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node export.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true
+}

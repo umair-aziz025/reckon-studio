@@ -1,4 +1,5 @@
-import {page,routes} from './src/views.js'
+process.env.ORIGIN ||= process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://reckonpk.vercel.app'
+const {page,routes}=await import('./src/views.js')
 import data from './content.json' with {type:'json'}
 import {mkdirSync,writeFileSync} from 'node:fs'
 for(const p of routes(data)){
