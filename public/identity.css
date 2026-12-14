@@ -367,3 +367,22 @@
 .article-next div>span{border-bottom:1px solid #e6d0a8;padding-bottom:5px}
 @media(prefers-reduced-motion:no-preference){.article-heading{animation:arrive .9s ease-out both}.article-cover img{animation:approach 1.6s ease-out both}}
 @media(max-width:740px){.article-cover img{aspect-ratio:1.35}.article-reading,.article-next{grid-template-columns:1fr;gap:30px}.article-reading aside{position:static}.article-heading h1{overflow-wrap:anywhere}.case-hero>.case-back{top:18px}.case-hero-copy{padding-top:70px}}
+
+/* Compact split editorial cover, replacing the oversized centered masthead. */
+.article-opening{display:grid;grid-template-columns: .93fr 1.07fr;min-height:clamp(480px,39vw,740px);background:#142823;color:#f7f2e7}
+.article-opening .article-masthead{background:transparent;padding:clamp(30px,4vw,72px) 4vw clamp(35px,4vw,72px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.article-opening .article-back{align-self:flex-start;color:#e5d0a8;border-color:#b79b6c}
+.article-opening .article-heading{margin:35px 0 0;text-align:left;max-width:none}
+.article-opening .article-heading .label{justify-content:flex-start;color:#e5d0a8;margin:0 0 22px}
+.inner .article-opening .article-heading h1{font-size:clamp(48px,5.15vw,98px);line-height:1.01;max-width:15ch;margin:0 0 24px;letter-spacing:-.045em;text-wrap:balance}
+.article-opening .article-byline{justify-content:flex-start;color:#d3c8b3;gap:15px;font-size:10px}
+.article-deck{max-width:40ch;font-size:clamp(15px,1.05vw,20px);line-height:1.65;color:#d7dfd8;margin:22px 0 0}
+.article-read{display:inline-flex;align-items:center;gap:22px;margin-top:30px;color:#f1d9ad;font-size:14px}
+.article-read span{display:grid;place-items:center;border:1px solid #e5d0a880;border-radius:50%;width:36px;height:36px;transition:transform .3s}
+.article-read:hover span{transform:translateY(4px)}
+.article-opening .article-cover{position:relative;margin:0;min-height:100%;background:#253a31}
+.article-opening .article-cover img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.article-opening .article-cover figcaption{position:absolute;bottom:18px;right:20px;padding:8px 12px;background:#142823b8;color:#fff8e9;font-size:10px;letter-spacing:.15em}
+#article-body{scroll-margin-top:100px}
+@media(max-width:900px){.article-opening{min-height:470px}.inner .article-opening .article-heading h1{font-size:clamp(44px,6vw,70px)}}
+@media(max-width:740px){.article-opening{grid-template-columns:1fr;min-height:0}.article-opening .article-masthead{padding:28px var(--pad) 38px}.article-opening .article-heading{margin-top:30px}.inner .article-opening .article-heading h1{font-size:clamp(48px,11vw,75px)}.article-opening .article-cover{min-height:0;aspect-ratio:1.35}.article-read{margin-top:22px}}
