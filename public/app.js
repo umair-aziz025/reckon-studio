@@ -284,3 +284,11 @@ if(homeScenes.length){
  // If reduced-motion preferences are changed while the page is open, keep content readable.
  calm.addEventListener?.('change',()=>homeScenes.forEach(scene=>scene.classList.toggle('home-in-view',calm.matches)))
 }
+
+if('IntersectionObserver' in window&&!calm.matches){
+ const caseReveal=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting)e.target.classList.add('case-visible')
+  else e.target.classList.remove('case-visible')
+ }),{threshold:0,rootMargin:'-65px 0px 0px 0px'})
+ all('[data-case-reveal]').forEach(el=>{el.classList.add('case-motion');caseReveal.observe(el)})
+}
