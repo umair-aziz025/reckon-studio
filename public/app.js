@@ -139,10 +139,11 @@ if($('#inquiry'))$('#inquiry').onsubmit=async e=>{
     feedback.textContent='Preview only. No message was sent.'
     return
   }
+  if(form.elements.reference?.files[0]?.size>4000000){feedback.textContent='Please choose an attachment under 4 MB.';return}
   btn.disabled=true
   feedback.textContent='Sending…'
   try{
-    const r=await fetch('/inquiry',{method:'POST',body:new FormData(form)})
+    const r=await fetch(form.getAttribute('action'),{method:'POST',body:new FormData(form)})
     feedback.textContent=await r.text()
     if(r.ok)form.reset()
   }catch{feedback.textContent='Connection failed. Please try again or use WhatsApp.'}

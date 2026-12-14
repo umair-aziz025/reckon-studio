@@ -37,7 +37,7 @@ return `<section class="contact-experience"><div class="contact-opening"><div cl
 <input name="website" hidden tabindex="-1" autocomplete="off">
 ${['Full name','Phone / WhatsApp','Email','Project location','Required service','Project type','Plot size','Estimated budget','Expected timeline',...(consult?['Preferred date and time (PKT)']:[])].map((n,i)=>`<label>${n}${i<6?' *':''}${[4,5].includes(i)?`<select name="${n}" required><option value="">Select</option>${options(i===4?db.services.map(d=>d.title):['Residential','Commercial','Religious','Other'])}</select>`:`<input name="${n}" maxlength="120" type="${i===2?'email':i===1?'tel':i===9?'datetime-local':'text'}" ${i<6?'required':''}>`}</label>`).join('')}
 <label class="wide">Project description *<textarea required maxlength="3000" name="Description" rows="5"></textarea></label>
-<label class="wide">Drawing or reference · PDF, JPG or PNG up to 5 MB<input type="file" name="reference" accept=".jpg,.jpeg,.png,.pdf"></label>
+<label class="wide">Drawing or reference · PDF, JPG or PNG up to 4 MB<input type="file" name="reference" accept=".jpg,.jpeg,.png,.pdf"></label>
 <div class="wide"><p>We use these details to respond to your request. <a href="/privacy"><u>Privacy policy</u></a></p><button class="btn">Send request <span aria-hidden="true">↗</span></button><p role="status"></p></div></form></div></div><div class="contact-location"><div>${label('03 / Find our studio')}<h2>Rooted in <i>Mirpur.</i></h2><p>${address}</p></div><iframe title="Office area at Quaid-e-Azam Stadium" loading="lazy" src="https://maps.google.com/maps?q=Quaid-e-Azam+Stadium+Mirpur+Azad+Kashmir&amp;output=embed"></iframe></div></section>`
 }
 function video(v){

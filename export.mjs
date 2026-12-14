@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 for(const p of routes(data)){
  const dir='dist'+p
  mkdirSync(dir,{recursive:true})
- writeFileSync(dir+'/index.html',page(data,p).replace('<form id="inquiry"','<form data-preview id="inquiry"'))
+ writeFileSync(dir+'/index.html',page(data,p).replace('action="/inquiry"','action="/api/inquiry"'))
 }
 import {cpSync} from 'node:fs'
 cpSync('public','dist',{recursive:true,filter:path=>path!=='public/editor.js'})
