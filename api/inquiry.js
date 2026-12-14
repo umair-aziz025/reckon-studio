@@ -19,7 +19,7 @@ export default async function handler(req,res){
    attachments.push({filename:'reference.'+ext,content:bytes.toString('base64')})
   }
   if(!process.env.RESEND_API_KEY||!process.env.MAIL_FROM)return send(503,'Email delivery is not configured yet. Please contact us on WhatsApp.')
-  const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.MAIL_FROM,to:['reckonak11@gmail.com'],reply_to:values.Email,subject:'Reckon website enquiry',text:fields.map(k=>k+': '+values[k]).join('\n'),attachments}),signal:AbortSignal.timeout(15000)})
+  const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.MAIL_FROM,to:[process.env.MAIL_TO || 'reckonak11@gmail.com'],reply_to:values.Email,subject:'Reckon website enquiry',text:fields.map(k=>k+': '+values[k]).join('\n'),attachments}),signal:AbortSignal.timeout(15000)})
   return response.ok?send(200,'Thank you. Your request has been sent.'):send(503,'Email delivery is temporarily unavailable. Please contact us on WhatsApp.')
  }catch{return send(400,'Unable to process the request. Please check your details or use WhatsApp.')}
 }
