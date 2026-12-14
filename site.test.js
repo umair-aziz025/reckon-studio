@@ -36,7 +36,24 @@ test('Reckon pages, content editor and form handling',async t=>{
       assert.match(html,/data-mode="list"/)
       assert.match(html,/data-filter="Interior Design"/)
     }
+    if(p==='/services'){
+      const links=[...html.matchAll(/href="(\/services\/[^"]+)"/g)].map(match=>match[1])
+      assert.deepEqual(links.sort(),paths.filter(route=>route.startsWith('/services/')).sort())
+      assert.match(html,/<details name="discipline" open>[\s\S]*?Interiors/)
+    }
+    if(p==='/about'){
+      assert.match(html,/class="studio-arch"/)
+      assert.match(html,/href="\/team">Meet our team/)
+    }
     if(p==='/team'){
+      const cards=[...html.matchAll(/<article class="partner">([\s\S]*?)<\/article>/g)].map(m=>m[1])
+      assert.equal(cards.length,5)
+      for(const person of db.team){
+        const card=cards.find(c=>c.includes('<h2>'+person.title+'</h2>'))
+        assert.ok(card?.includes(person.role),person.title)
+        const phone={'Muhammad Zain':'+923430525164','Maqbool Ahmed':'+923116980024'}[person.title]
+        assert.equal(card.match(/href="tel:([^"]+)"/)?.[1],phone)
+      }
       assert.match(html,/class="partners"/)
       assert.match(html,/class="cta"/)
     }

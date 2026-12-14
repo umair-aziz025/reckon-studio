@@ -1,3 +1,4 @@
+import {serviceIndex,studioStory} from './practice.js'
 import {brand,profiles,collection} from './identity.js'
 import {reasons,journal,footer} from './editorial.js'
 import {hero,interiors,expertise,outline} from './features.js'
@@ -15,8 +16,8 @@ const book=button('/consultation','Book a Consultation')
 const whatsapp='https://wa.me/923118558168'
 const mail='reckonak11@gmail.com'
 const address='Office #47–48, Quaid-e-Azam Stadium, Mirpur, Azad Jammu & Kashmir, Pakistan'
-const phones=['+92 343 0525164','+92 311 6980024']
-const contact=`<p>${address}</p>${phones.map((p,i)=>`<a href="tel:${p.replaceAll(' ','')}">${['Muhammad Zain','Engr. Maqbool Ahmad'][i]} · ${p}</a>`).join('<br>')}<br><a href="mailto:${mail}">${mail}</a><br><a href="${whatsapp}">WhatsApp · +92 311 8558168</a>`
+const contacts=new Map([['Muhammad Zain','+92 343 0525164'],['Maqbool Ahmed','+92 311 6980024']])
+const contact=`<p>${address}</p>${[...contacts].map(([name,p])=>`<a href="tel:${p.replaceAll(' ','')}">${name} · ${p}</a>`).join('<br>')}<br><a href="mailto:${mail}">${mail}</a><br><a href="${whatsapp}">WhatsApp · +92 311 8558168</a>`
 const links=Object.entries(nav).map(([u,n])=>`<a href="${u}">${n}</a>`).join('')
 const logo=brand
 const label=t=>`<small class="label">${esc(t)}</small>`
@@ -68,11 +69,11 @@ ${expertise(services,path,esc)}
 ${approach}
 ${reviews.length?'<section><h2>Client reflections</h2>'+reviews.map(d=>copy(d.text)+label(d.title)).join('')+'</section>':''}
 ${journal(insights,esc,path)}`
-}else if(p==='/about')html=`<section>${title('We Build Your Future','About Reckon')}<div class="split"><div><h3>Our vision</h3>${copy(studio.vision)}<h3>Our mission</h3>${copy(studio.mission)}<h3>Our values</h3>${copy(studio.values.join(' · '))}</div>${img('brick','Courtyard stair')}</div></section>${approach}`
-else if(p==='/team')html=profiles(team,phones,esc)
+}else if(p==='/about')html=studioStory(studio,esc)+approach
+else if(p==='/team')html=profiles(team,contacts,esc)
 else if(p==='/projects')html=collection(projects,path,esc)
 else if(p==='/insights')html=journal(insights,esc,path,true)
-else if(p==='/services')html='<section>'+title('Our Expertise',heading)+cards('services',services)+'</section>'
+else if(p==='/services')html=serviceIndex(services,path,esc)
 else if(['/contact','/consultation'].includes(p)){heading=nav[p]||'Book a Consultation';html=inquiry(db,p==='/consultation')}
 else if(['/privacy','/terms'].includes(p)){
 heading=p==='/privacy'?'Privacy Policy':'Terms of Use'
@@ -89,10 +90,10 @@ if(p!=='/'&&desc.startsWith('Reckon Architecture'))desc=heading+' — Reckon Arc
 const full=esc(heading+(p==='/'?'':' | Reckon Mirpur'))
 return `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${full}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+p}"><meta property="og:title" content="${full}"><meta property="og:image" content="${base+url(photo)}"><meta property="og:description" content="${esc(desc)}">
 ${process.env.SEARCH_VERIFICATION?'<meta name="google-site-verification" content="'+esc(process.env.SEARCH_VERIFICATION)+'">':''}
-<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'Reckon Architecture & Construction',address,telephone:phones,email:mail,url:base})}</script>
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'Reckon Architecture & Construction',address,telephone:[...contacts.values()],email:mail,url:base})}</script>
 <link rel="preload" href="/fonts/CormorantGaramond_400Regular.ttf" as="font" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/design.css"><link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/identity.css"><script defer src="/app.js"></script></head><body id="top" class="${p==='/'?'home':'inner'}" data-ga="${/^G-[A-Z0-9]+$/.test(process.env.GA_ID)?process.env.GA_ID:''}">
 <header>${logo}<nav id="primary">${links}</nav><a class="booking" href="/consultation">Book a consultation</a><button id="menu" aria-controls="primary" aria-expanded="false" aria-label="Menu"><span></span><span></span></button></header><main>${html}</main>
 ${['/contact','/consultation'].includes(p)?'':`<section class="cta"><div>${label('Mirpur · Azad Jammu & Kashmir')}<h2><span>Let’s build</span> <span>something</span> <i>exceptional.</i></h2>${book}　<a href="${whatsapp}">WhatsApp</a></div>${outline}</section>`}
-${footer({logo,links,address,phones,mail,whatsapp})}
+${footer({logo,links,address,contacts,mail,whatsapp})}
 <a class="wa" aria-label="Chat on WhatsApp" href="${whatsapp}"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 28l2-7a12 12 0 1 1 5 5Z"/><path stroke-width="3.6" d="M11 9q-3 7 9 12l2-2M10 10l3 3m5 5 4 2"/></svg></a></body></html>`
 }

@@ -4,22 +4,22 @@ export const monogram=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 6
 export const favicon=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 76 76"><rect width="76" height="76" rx="13" fill="#102c29"/><path transform="translate(7 7)" fill="#f4dfb9" fill-rule="evenodd" d="${portal}"/></svg>`
 export const brand=`<a class="logo" aria-label="Reckon Architecture and Construction — Home" href="/">${monogram}<span>RECKON<small>Architecture &amp; Construction</small></span></a>`
 const phoneIcon='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4Q3 2 5 2H8L10 8L7 10Q9 15 14 17L16 14L22 16V19Q22 22 19 22C11 22 2 13 3 4Z"/></svg>'
-export function profiles(team,phones,esc){
- const visuals=[['sketch','Courtyard elevation sketched on tracing paper'],['structure','Structural frame overlooking the hills of Mirpur']]
+export function profiles(team,contacts,esc){
  return `<section class="studio-team">
  <div class="team-intro">
  <div><small class="label">Our team · Mirpur, AJK</small>
  <h1>The People <i>Behind<br>the Projects.</i></h1></div>
- <p>From a sketch on tracing paper to a walk through the finished rooms, our architect and engineer work together on the decisions that shape your space.</p>
+ <p>Meet the people who plan your rooms, design the structure, oversee the build and share the story behind each project.</p>
  </div>
  <div class="partners">${team.map((person,i)=>{
-  const [image,alt]=person.image?[person.image,person.title]:visuals[i]||['studio','Studio design study']
-  const phone=person.phone||phones[i]
+  const image=person.image||'studio',alt=person.alt||'Studio design study'
+  const phone=contacts.get(person.title)
   return `<article class="partner">
-   <div class="role-photo"><img src="/images/${encodeURIComponent(image)}.webp" alt="${esc(alt)}">
+   <div class="role-photo"><img ${i>=2?'loading="lazy"':''} src="/images/${encodeURIComponent(image)}.webp" alt="${esc(alt)}">
    <div><small class="label">${esc(person.role)}</small><h2>${esc(person.title)}</h2></div></div>
-   <p>${esc(person.text)}</p>
+   <div class="bio"><p>${esc(person.text)}</p>
    ${phone?`<a class="line-phone" href="tel:${phone.replace(/[^+0-9]/g,'')}" aria-label="Call ${esc(person.title)}">${phoneIcon}${esc(phone)}</a>`:''}
+   </div>
   </article>`
  }).join('')}</div>
  </section>`

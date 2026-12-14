@@ -159,3 +159,106 @@
  .browse{display:grid;grid-template-columns:1fr}
  .views{justify-self:end}
 }
+
+/* Services */
+.inner main>.practice:first-child{padding-block:4.35vw 6vw;border:0}
+.practice-intro,.scope,.studio-opening,.studio-beliefs{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw}
+.practice-intro{align-items:end;margin-bottom:3.2vw}
+.practice-intro .label,.studio-opening .label,.studio-beliefs .label{margin:0 0 1.3vw}
+.practice-intro h1{font-size:7.6vw;line-height:.96;margin:0}
+.practice-intro h1 i{color:var(--teal)}
+.practice-intro p,.specialties p,.studio-copy p,.belief-copy p{color:#46534e;font-size:clamp(16px,1.14vw,23px);line-height:1.65;text-wrap:pretty}
+.practice-intro p{margin:0 0 .25em;max-width:43ch}
+.scope-photo{position:relative;overflow:hidden;min-height:35vw;background:#382719}
+.scope-photo figure{position:absolute;margin:0;inset:0;opacity:0;transition:opacity .8s}
+.scope-photo figure.shown{opacity:1;z-index:1}
+.scope-photo img{height:100%;transform:scale(1.07);transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}
+.scope-photo .shown img{transform:none}
+.scope-photo figcaption{display:flex;align-items:end;justify-content:space-between;position:absolute;inset:auto 0 0;padding:10vw 2.2vw 2vw;background:linear-gradient(transparent,#120c06ad);color:#fff9ed}
+.scope-photo small{font-size:clamp(10px,.77vw,17px)}
+.scope-topics{align-self:center;border-top:1px solid var(--line)}
+.scope-topics details{padding:0;border-bottom:1px solid var(--line)}
+.scope-topics summary{display:grid;grid-template-columns:3.25vw 1fr auto;align-items:center;list-style:none;font:clamp(34px,3.5vw,85px)/1.08 Book,serif;letter-spacing:-.04em;padding-block:1.32vw;transition:color .35s}
+.scope-topics summary::-webkit-details-marker{display:none}
+.scope-topics summary small,.beliefs li small{font-size:clamp(10px,.78vw,17px);color:#716048;letter-spacing:.1em}
+.scope-topics summary:hover,.scope-topics [open] summary{color:var(--teal)}
+.fold{width:clamp(34px,2.7vw,65px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:.35s}
+.fold:before,.fold:after{content:'';display:block;width:40%;height:1px;grid-area:1/1;background:currentColor;transition:transform .5s}
+.fold:after{transform:rotate(90deg)}
+[open] .fold{color:#fff;background:var(--teal)}
+[open] .fold:after{transform:rotate(180deg)}
+.specialties{padding:0 0 1.5vw 3.25vw}
+.specialties p{margin:0 0 .8em;max-width:43ch;font-size:clamp(15px,1.05vw,21px)}
+.specialties a{display:flex;justify-content:space-between;align-items:center;padding:.4em 0;color:var(--teal);font-size:clamp(16px,1.17vw,25px);transition:color .3s}
+.specialties a span,.studio-copy a span{display:inline-flex;transition:transform .35s}
+.specialties a:hover{color:#8e4829}
+.specialties a:hover span,.studio-copy a:hover span{transform:translate(3px,-3px)}
+
+/* Studio introduction and mirrored arch */
+.inner main>.studio-opening:first-child{border:none;background:#112d2a;color:var(--paper);grid-template-columns:1.1fr 1fr;align-items:center;padding-block:4.7vw 5.4vw;gap:3vw}
+.studio-copy .label{color:#e4cfac;margin-bottom:2vw}
+.studio-copy h1{font-size:8.1vw;line-height:.93;letter-spacing:-.046em;margin:0}
+.studio-copy h1 i{color:#f2d9ae}
+.studio-copy p{color:#eeeae0;max-width:42ch;margin:2vw 0}
+.studio-copy a{display:inline-flex;align-items:center;gap:1.4em;padding-bottom:6px;font-size:clamp(15px,1.1vw,23px)}
+.studio-arch{position:relative;width:89%;justify-self:center;aspect-ratio:1}
+.studio-arch>div{height:100%;overflow:hidden;border-radius:50% 50% 0 0}
+.studio-arch img{height:100%;object-position:50% 57%}
+.studio-arch svg{position:absolute;inset:0;width:100%;overflow:visible;pointer-events:none;color:#ecd3a5}
+.studio-arch svg path:first-child{clip-path:polygon(-8% -8%,108% -8%,108% 110%,-8% 110%,-8% -8%,0 0,0 100%,100% 100%,100% 0,0 0)}
+.studio-beliefs{align-items:center;padding-block:6vw;gap:8vw}
+.studio-beliefs h2{font-size:clamp(42px,4vw,92px);margin-bottom:20px}
+.belief-copy .label{margin-bottom:2.4vw}
+.belief-copy p{margin:0;max-width:50ch}
+.belief-copy p+h2{margin-top:3vw}
+.beliefs ol{margin:0;padding:0;border-top:1px solid var(--line)}
+.beliefs li{display:flex;align-items:center;gap:2vw;font-size:clamp(16px,1.28vw,28px);padding:.68em 0;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+ .practice-intro h1,.studio-copy h1,.scope-topics details[open] .specialties{animation:arrive .75s cubic-bezier(.22,.69,.18,1) both}
+ .scope-topics details[open] .specialties{animation-duration:.45s}
+ .studio-arch img{animation:approach 1.7s ease-out both}
+ .studio-arch svg path:last-child{stroke-dasharray:1800;animation:portal 1.9s ease-out both}
+}
+@keyframes portal{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@media(min-width:901px){
+ .partners{grid-template-columns:repeat(6,minmax(0,1fr));gap:3.9vw 2.5vw}
+ .partner{grid-column:span 3}
+ .partner:nth-child(n+3){grid-column:span 2}
+ .partner:nth-child(n+3) .role-photo{aspect-ratio:.92;border-radius:0 6vw 0 0;padding:1.75vw}
+ .partner:nth-child(n+3) h2{font-size:2.85vw}
+ .partner:nth-child(n+3) .label{letter-spacing:.11em;font-size:clamp(10px,.75vw,15px);gap:10px}
+ .partner:nth-child(n+3) .label:before{width:1.6vw;flex:none}
+}
+@media(min-width:741px) and (max-width:900px){
+ .partner:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+ .studio-copy p{font-size:15px}
+}
+@media(max-width:900px){
+ .scope-topics summary{font-size:3.9vw;grid-template-columns:4vw 1fr auto;padding-block:17px}
+ .specialties{padding:0 0 20px 4vw}
+ .practice-intro{margin-bottom:30px}
+ .practice-intro p{font-size:15px}
+ .studio-arch{width:96%}
+ .studio-beliefs{gap:5vw}
+}
+@media(max-width:740px){
+ .inner main>.practice:first-child{padding-block:38px 52px}
+ .practice-intro,.scope,.inner main>.studio-opening:first-child,.studio-beliefs{grid-template-columns:100%;gap:24px}
+ .practice-intro{gap:16px;margin-bottom:23px}
+ .practice-intro h1{font-size:13.5vw}
+ .practice-intro .label,.studio-copy .label,.belief-copy .label{margin-bottom:17px}
+ .scope-photo{min-height:0;aspect-ratio:1.5}
+ .scope-photo figcaption{padding:50px 16px 14px}
+ .scope-topics summary{font-size:clamp(29px,8.5vw,46px);grid-template-columns:32px 1fr auto}
+ .specialties{padding-left:32px}
+ .specialties a{font-size:15px;gap:14px;min-height:42px}
+ .inner main>.studio-opening:first-child{padding-block:44px 38px;gap:48px}
+ .studio-copy h1{font-size:14.8vw}
+ .studio-copy p{margin:20px 0 22px;font-size:15px}
+ .studio-arch{width:91%;max-width:415px}
+ .studio-beliefs{padding-block:52px;gap:32px}
+ .belief-copy p+h2{margin-top:28px}
+ .beliefs li{gap:22px}
+ .partner .label{font-size:10px;letter-spacing:.14em}
+ .partner .label:before{width:22px}
+}

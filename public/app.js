@@ -243,3 +243,17 @@ if($('.works')){
  if(status)status.onchange=render
  render()
 }
+
+// Keep the service illustration in step with the open discipline.
+const illustrations=all('.scope-photo figure')
+const topics=all('.scope-topics details')
+topics.forEach((topic,index)=>{
+  topic.addEventListener('toggle',()=>{
+    if(!topic.open)return
+    topics.forEach(other=>{if(other!==topic)other.open=false})
+    illustrations.forEach((image,i)=>{
+      image.classList.toggle('shown',i===index)
+      image.setAttribute('aria-hidden',i!==index)
+    })
+  })
+})

@@ -179,16 +179,39 @@
   ],
   "team": [
     {
-      "title": "Muhammad Zain",
+      "title": "Khurshid Ahmed",
       "role": "Architect",
-      "text": "Muhammad Zain turns the way you live into a floor plan. He works with you on room layouts, natural light and the relationship between your home and its surroundings.",
-      "image": ""
+      "text": "Khurshid studies the plot, the views and the path of the sun before drawing the first plan. He works with you to decide where rooms open up and where you need privacy.",
+      "image": "sketch",
+      "alt": "Courtyard elevation sketched on tracing paper"
     },
     {
-      "title": "Engr. Maqbool Ahmad",
-      "role": "Engineer",
-      "text": "Maqbool Ahmad brings the drawings onto site. He coordinates structural details with the architectural plans and reviews the work as each stage takes shape.",
-      "image": ""
+      "title": "Muhammad Zain",
+      "role": "Interior Designer",
+      "text": "Muhammad Zain plans rooms around the way you live. He brings furniture, lighting and finishes together, from the position of a reading chair to the grain of the walnut beside it.",
+      "image": "finishes",
+      "alt": "Stone, walnut and fabric samples on a floor plan"
+    },
+    {
+      "title": "Maqbool Ahmed",
+      "role": "Civil Engineer",
+      "text": "Maqbool follows the work from the first site markings to the final finishes. He checks dimensions against the drawings and coordinates the trades as each stage takes shape.",
+      "image": "build",
+      "alt": "A concrete frame and brickwork under construction"
+    },
+    {
+      "title": "Naveed Shah Nawaz",
+      "role": "Structural Engineer",
+      "text": "Naveed designs the frame that supports each building. He works with the architect on column positions, beam depths and spans so the structure fits the rooms below.",
+      "image": "structure",
+      "alt": "Concrete beams and columns framing a view of the hills"
+    },
+    {
+      "title": "Rehan Ali",
+      "role": "Social Media Content Manager",
+      "text": "Rehan shares the studio’s work through photographs, short films and project updates. He follows a design from the drawing table to the site, showing how the details come together.",
+      "image": "story",
+      "alt": "A camera framing a sunlit lounge with a pleated pendant"
     }
   ],
   "reviews": [],

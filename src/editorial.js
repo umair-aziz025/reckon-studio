@@ -9,7 +9,7 @@ const symbols={
 }
 const icon=k=>`<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">${symbols[k]}</svg>`
 
-export function footer({logo,links,address,phones,mail,whatsapp}){
+export function footer({logo,links,address,contacts,mail,whatsapp}){
  const socials=[['Instagram','https://instagram.com/reckon.ak'],['Facebook','https://facebook.com/Reckon.ak'],['TikTok','https://tiktok.com/@reckon.ak'],['WhatsApp',whatsapp]]
  return `<footer id="end" class="studio-end">
   <div class="directory">
@@ -21,7 +21,7 @@ export function footer({logo,links,address,phones,mail,whatsapp}){
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Quaid-e-Azam+Stadium+Mirpur+Azad+Kashmir" target="_blank" rel="noopener noreferrer">${icon('pin')} View on map</a>
    </div>
    <div class="reach"><small>Get in touch</small>
-    ${phones.map((number,i)=>`<a href="tel:${number.replaceAll(' ','')}"><span>${['Muhammad Zain','Engr. Maqbool Ahmad'][i]}</span>${number}</a>`).join('')}
+    ${[...contacts].map(([name,number])=>`<a href="tel:${number.replaceAll(' ','')}"><span>${name}</span>${number}</a>`).join('')}
     <a href="mailto:${mail}">${icon('email')}${mail}</a>
     <a href="${whatsapp}">${icon('whatsapp')}+92 311 8558168</a>
    </div>

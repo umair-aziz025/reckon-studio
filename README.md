@@ -19,6 +19,7 @@ Open http://localhost:3000 using that exact hostname. For Windows PowerShell use
 - src/views.js renders public pages. src/studio.json contains values, process steps and reasons to choose Reckon.
 - content.json seeds the initial collections. After the first save, DATA_DIR/content.json takes precedence. Images uploaded by editors live alongside it. Never put this directory in Git.
 - src/admin.html and public/editor.js provide the studio editor. public/app.js controls the mobile menu, gallery, filters, enquiry and optional analytics. Responsive styles are in public/style.css, public/design.css, public/editorial.css and public/identity.css.
+- src/practice.js contains the About page introduction and grouped Services index. Edit the service groups there when changing the catalogue.
 - src/features.js renders the hero, interior detail viewer, service panels and consultation drawing. src/editorial.js holds the journal, studio principles and footer. src/identity.js supplies the monogram, favicon, project index and team profiles.
 - public/fonts includes local typefaces and their SIL Open Font Licenses. Keep public/touch-icon.png in sync when editing the vector mark.
 - public/images contains original AI concept illustrations optimised as WebP. No third-party theme or paid typefaces are used.
@@ -34,7 +35,7 @@ Visit /admin in a private window over HTTPS. The username is **studio**. Use the
 1. Select projects, services, insights, team or reviews. Expand an entry or choose New entry. All require a distinct name/title and description. Renaming changes page URLs.
 2. For a project, enter category, location, area if known, style, materials and scope. Set credit to Designed by Reckon, Constructed by Reckon or Designed and constructed by Reckon as appropriate. Choose Proposed, Under construction or Completed. Keep illustrative concepts flagged. Filters use the values on existing entries.
 3. Upload a JPEG, PNG or WebP up to 5 MB as cover. Add gallery images one at a time in viewing order, including paired before/after views where appropriate. Uploads are public immediately. Publish to attach them. Use a public Instagram reel/post, Facebook video or TikTok video permalink in the video field. Platform restrictions may prevent embedding.
-4. For team profiles use the name as title and role as designation. The first two phone links are assigned by position in src/views.js. Keep the supplied contact order or change those links. The home service highlights also use collection order.
+4. For team profiles use the name as title and role as designation. Set alt text to match each image. The contacts map in src/views.js ties phone numbers to names across profiles, forms and the footer. Update the map when renaming a contact. The home service highlights also use collection order.
 5. For reviews use a consented attribution and the approved quote. The section stays hidden while empty. Select Publish changes and check the public page.
 
 ## Hosting and handover
