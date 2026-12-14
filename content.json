@@ -3,7 +3,7 @@
     {
       "title": "Architectural Design",
       "text": "We develop architectural solutions that balance aesthetics, functionality and practical requirements. Our designs reflect the client’s vision while considering site conditions, space utilization and architectural character.",
-      "image": "brick"
+      "image": "crescent"
     },
     {
       "title": "Residential Architecture",
@@ -23,7 +23,7 @@
     {
       "title": "Interior Design",
       "text": "Our interior design services focus on creating comfortable, elegant and functional environments through thoughtful space planning, material selection, lighting, furniture layouts and finishing details.",
-      "image": "room"
+      "image": "lounge"
     },
     {
       "title": "Exterior & Elevation Design",
@@ -68,6 +68,25 @@
   ],
   "projects": [
     {
+      "title": "Hillside Lounge",
+      "image": "lounge",
+      "category": "Interior Design",
+      "style": "Contemporary",
+      "text": "A wide opening frames the hills beyond Mirpur. The sofa curves towards the terrace, leaving a direct path outside. A pleated pendant softens the light over the seating area.",
+      "materials": "Walnut panelling, espresso marble and ivory bouclé",
+      "status": "Proposed",
+      "scope": "Interior concept",
+      "credit": "Illustrative only",
+      "location": "Mirpur, AJK (imagined setting)",
+      "concept": true,
+      "gallery": [
+        "pendant",
+        "walnut",
+        "boucle"
+      ],
+      "video": ""
+    },
+    {
       "title": "Olive Court",
       "image": "court",
       "category": "Residential",
@@ -99,7 +118,7 @@
     },
     {
       "title": "Brick Crescent",
-      "image": "brick",
+      "image": "crescent",
       "category": "Exterior & Elevation",
       "style": "Regional modernism",
       "text": "A sweeping stair draws visitors up from the courtyard. Deep openings leave room for planting to soften the edge of the brickwork.",
@@ -162,13 +181,13 @@
     {
       "title": "Muhammad Zain",
       "role": "Architect",
-      "text": "Works with clients on layouts, architectural character and the relationship between a house and its site.",
+      "text": "Muhammad Zain turns the way you live into a floor plan. He works with you on room layouts, natural light and the relationship between your home and its surroundings.",
       "image": ""
     },
     {
       "title": "Engr. Maqbool Ahmad",
       "role": "Engineer",
-      "text": "Brings engineering and practical construction considerations into design and site coordination.",
+      "text": "Maqbool Ahmad brings the drawings onto site. He coordinates structural details with the architectural plans and reviews the work as each stage takes shape.",
       "image": ""
     }
   ],
@@ -182,18 +201,28 @@
       "video": ""
     },
     {
+      "title": "Where should a pendant hang?",
+      "category": "Lighting",
+      "image": "pendant",
+      "summary": "Start with the furniture plan and the view from your seat.",
+      "text": "A pendant can sit in the centre of the ceiling and still feel misplaced. Mark the table or seating area on the plan first. In an open living room, the centre of that group may be some distance from the centre of the room.\n\nCut a circle of paper to the diameter of the shade. Ask someone to hold it at the proposed height while you sit on the sofa, move to the doorway and look towards the windows. Check whose face, artwork or view it hides.\n\nLook at the shade again after sunset. A translucent shade can brighten the whole room, while an opaque one can leave the edges in shadow. Decide whether you need light for conversation, reading or both before choosing the fitting.",
+      "video": ""
+    },
+    {
       "title": "What to record before plastering",
       "image": "build",
       "category": "Construction",
       "text": "Photograph each wall straight on while services are visible. Include the door frame or a corner as a reference and name the file by room and direction.\n\nKeep the photos beside the latest marked-up drawings and inspection records. Ask the site lead to document changes before the walls close. These records help future tradespeople understand what needs checking on site.",
-      "video": ""
+      "video": "",
+      "summary": "A room-by-room photo record for the work that will soon disappear behind walls."
     },
     {
       "title": "Follow the afternoon light",
       "image": "finishes",
       "category": "Materials",
       "text": "Take two finish samples into the room they are intended for. Stand wall finishes upright and lay floor finishes flat, next to each other.\n\nCompare them in morning light, late afternoon and under your chosen lamps. Look at the shadows as well as the highlights. A polished surface that feels quiet at noon can reflect glare directly into a seat later in the day.",
-      "video": ""
+      "video": "",
+      "summary": "How to compare stone and timber samples in the light of your own home."
     }
   ]
 }

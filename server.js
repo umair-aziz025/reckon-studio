@@ -2,6 +2,7 @@ import http from 'node:http'
 import {readFileSync as read,existsSync,mkdirSync,writeFileSync,renameSync} from 'node:fs'
 import {timingSafeEqual,createHash,randomUUID} from 'node:crypto'
 import {base,page,routes} from './src/views.js'
+import {favicon,monogram} from './src/identity.js'
 const env=process.env
 const dir=env.DATA_DIR||'data'
 mkdirSync(dir,{recursive:true})
@@ -95,7 +96,14 @@ export const server=http.createServer(async(req,res)=>{
       if(limited('form'+ip,6))return send(429,'Too many requests. Please try again in 15 minutes.')
       return await inquiry(req,send)
     }
-    if(['/style.css','/app.js','/editor.js'].includes(p))return send(200,read('public'+p),p.endsWith('css')?'text/css':'text/javascript')
+    if(p==='/favicon.svg')return send(200,favicon,'image/svg+xml')
+    if(p==='/reckon.svg')return send(200,monogram.replace('currentColor','#102c29'),'image/svg+xml')
+    if(p==='/touch-icon.png')return send(200,read('public'+p),'image/png')
+    if(/^\/fonts\/[a-zA-Z0-9_-]+\.ttf$/.test(p)&&existsSync('public'+p)){
+      res.setHeader('Cache-Control','public, max-age=86400')
+      return send(200,read('public'+p),'font/ttf')
+    }
+    if(['/style.css','/design.css','/editorial.css','/identity.css','/app.js','/editor.js'].includes(p))return send(200,read('public'+p),p.endsWith('css')?'text/css':'text/javascript')
     const id=p.match(/^\/images\/([a-z0-9-]+)\.webp$/)?.[1]
     if(id){
       const src=id.length===36?dir+'/'+id:'public'+p

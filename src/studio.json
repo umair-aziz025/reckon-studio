@@ -1,34 +1,52 @@
 {
   "why": [
     {
-      "title": "Integrated Design & Construction",
-      "text": "Architectural planning, engineering and construction services under one roof."
+      "title": "Design and build together",
+      "text": "Our architects, interior designers and engineers review the same plans. A change to a window can be considered alongside the structure, the view and the furniture below it.",
+      "photo": "studio",
+      "alt": "A courtyard model and architectural plans on a walnut desk",
+      "caption": "Design review"
     },
     {
-      "title": "Personalized Design Approach",
-      "text": "Every project is developed around the client\u2019s requirements, preferences, budget and lifestyle."
+      "title": "A plan for your routines",
+      "text": "Where do guests gather? Who needs a quiet place to work? We use those answers, your budget and the shape of your plot to plan the rooms.",
+      "photo": "room",
+      "alt": "A sunlit sitting room with low seating and tall windows",
+      "caption": "Space planning"
     },
     {
-      "title": "Practical Expertise",
-      "text": "Our designs consider not only visual appearance but also real-world construction, maintenance and long-term usability."
+      "title": "Materials that suit the room",
+      "text": "We compare samples in the room’s own light and talk through how each finish will wear, what it costs and how to care for it.",
+      "photo": "finishes",
+      "alt": "Oak, stone and textile samples laid over architectural drawings",
+      "caption": "Material selection"
     },
     {
-      "title": "Attention to Detail",
-      "text": "From architectural proportions to material selection and finishing, we focus on the details that contribute to a successful project."
+      "title": "Details resolved early",
+      "text": "We plan the junctions while the drawings are still on the table. That includes how a door meets timber panelling and where a light fitting sits above the dining table.",
+      "photo": "walnut",
+      "alt": "Walnut slats meeting the edge of a framed artwork",
+      "caption": "Joinery"
     },
     {
-      "title": "Professional Site Supervision",
-      "text": "We monitor construction progress and coordinate site activities to help maintain design intent and workmanship."
+      "title": "Supervision on site",
+      "text": "Our team checks the work against the agreed drawings and coordinates trades at key stages, including before plaster or tiling covers the work.",
+      "photo": "site",
+      "alt": "A site engineer comparing drawings with the building in progress",
+      "caption": "Site review"
     },
     {
-      "title": "Transparent Communication",
-      "text": "We believe clients should remain informed and involved throughout their project\u2019s development."
+      "title": "Clear decisions at every stage",
+      "text": "When a change comes up, we explain the options and discuss the effect on cost and timing with you before the work moves forward.",
+      "photo": "model",
+      "alt": "A scale model showing the terrace and the rooms around it",
+      "caption": "Client review"
     }
   ],
   "steps": [
     {
       "title": "Initial Consultation",
-      "text": "Understanding the client\u2019s vision, requirements, budget and project objectives."
+      "text": "Understanding the client’s vision, requirements, budget and project objectives."
     },
     {
       "title": "Site Assessment",

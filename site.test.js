@@ -24,11 +24,39 @@ test('Reckon pages, content editor and form handling',async t=>{
     assert.equal(r.status,200,p)
     const html=await r.text()
     assert.match(html,/<title>.+<\/title>/)
-    if(p==='/')assert.match(html,/<h3>Finishing &amp; Handover/)
+    assert.match(html,/href="\/favicon.svg"/)
+    assert.match(html,/href="\/identity.css"/)
+    assert.doesNotMatch(html,/data-preview/)
+    if(p==='/'){
+      assert.match(html,/<h3>Finishing &amp; Handover/)
+      assert.match(html,/class="detail"/)
+      assert.doesNotMatch(html,/ style="/)
+    }
+    if(p==='/projects'){
+      assert.match(html,/data-mode="list"/)
+      assert.match(html,/data-filter="Interior Design"/)
+    }
+    if(p==='/team'){
+      assert.match(html,/class="partners"/)
+      assert.match(html,/class="cta"/)
+    }
     if(p==='/services/interior-design')assert.match(html,/Our interior design services/)
     for(const [,link] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g))assets.add(link)
   }
   for(const p of [...assets,'/robots.txt','/sitemap.xml'])assert.equal((await get(p)).status,200,p)
+  const styles=await (await get('/design.css')).text()
+  const fontPaths=[...styles.matchAll(/url\((\/fonts\/[^)]+)\)/g)].map(m=>m[1])
+  assert.ok(fontPaths.length>0)
+  for(const [path,type] of [
+    ...fontPaths.map(path=>[path,'font/ttf']),
+    ['/favicon.svg','image/svg+xml'],['/reckon.svg','image/svg+xml'],
+    ['/touch-icon.png','image/png'],['/identity.css','text/css'],
+    ['/editorial.css','text/css']
+  ]){
+    const r=await get(path)
+    assert.equal(r.status,200,path)
+    assert.equal(r.headers.get('content-type').split(';')[0],type,path)
+  }
   assert.equal((await get('/admin')).status,401)
   const headers={origin:base,authorization:'Basic '+Buffer.from('studio:'+process.env.ADMIN_PASSWORD).toString('base64')}
   assert.equal((await get('/admin',{headers})).status,200)
