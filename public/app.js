@@ -107,7 +107,7 @@ if('IntersectionObserver' in window){
   target.classList.add('visible')
   reveal.unobserve(target)
  }),{rootMargin:'0px 0px 35px 0px'})
- all('section:not(.cta):not(.portfolio-index) h2,.card,.duo,.row,.featurePhoto,.panes,.single .gallery,.partner,.next,.workbench,.principles,.cover,.brief').forEach(el=>{
+ all('section:not(.cta):not(.portfolio-index):not(.home-about):not(.home-portfolio) h2,.card,.row,.featurePhoto,.panes,.single .gallery,.partner,.next,.workbench,.principles,.cover,.brief').forEach(el=>{
   el.classList.add('reveal')
   reveal.observe(el)
  })
@@ -257,3 +257,33 @@ topics.forEach((topic,index)=>{
     })
   })
 })
+
+
+// Home editorial sequences: replay when sections return into view.
+// Animate children individually so imagery, heading lines and copy can be timed.
+const homeScenes=all('.home-about,.home-portfolio')
+if(homeScenes.length){
+ const motionNodes=all('[data-home-reveal]')
+ const playScene=scene=>{
+   scene.classList.add('home-motion-ready')
+   scene.classList.add('home-in-view')
+ }
+ if(calm.matches||!('IntersectionObserver' in window)){
+   homeScenes.forEach(playScene)
+ }else{
+   homeScenes.forEach(scene=>scene.classList.add('home-motion-ready'))
+   const homeMotion=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{
+       const scene=entry.target
+       if(entry.isIntersecting){
+         scene.classList.add('home-in-view')
+       }else{
+         scene.classList.remove('home-in-view')
+       }
+     })
+   },{rootMargin:'0px 0px -8% 0px',threshold:0.02})
+   homeScenes.forEach(scene=>homeMotion.observe(scene))
+ }
+ // If reduced-motion preferences are changed while the page is open, keep content readable.
+ calm.addEventListener?.('change',()=>homeScenes.forEach(scene=>scene.classList.toggle('home-in-view',calm.matches)))
+}
