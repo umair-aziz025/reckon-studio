@@ -60,7 +60,7 @@ section{padding-block:clamp(85px,8vw,180px)}
 .duo img:last-child{width:43%;position:absolute;bottom:0;right:0;border:9px solid var(--paper);aspect-ratio:.92}
 .about p,.interiors p,.single p,.process p,.why p,.inner .copy{color:#495551;max-width:52ch;line-height:1.7;font-size:clamp(16px,1.13vw,22px);text-wrap:pretty}
 .about .btn{margin-top:20px}
-.dark{background:#073b4c}
+.dark{background:#14213d}
 .dark i,.cta i{color:#e2cfab}
 .between{display:flex;align-items:baseline;justify-content:space-between}
 .projects{gap:4.7vw 3vw;margin-bottom:0}
@@ -123,13 +123,13 @@ section{padding-block:clamp(85px,8vw,180px)}
 .why .row h3{margin-top:18px}
 .journal{background:#efece5}
 .insights img{aspect-ratio:1.24}
-.cta{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:#0a4354;color:var(--paper);gap:4vw}
+.cta{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:#1b2c49;color:var(--paper);gap:4vw}
 .cta .btn{background:var(--paper);color:var(--ink)}
 .cta svg{width:100%;color:#ddcbaa}
 .cta svg path{stroke-dasharray:2100;stroke-dashoffset:2100;transition:stroke-dashoffset 3.2s ease}
 .cta svg path:nth-child(2){stroke-dasharray:3 5}
 .cta.visible svg path{stroke-dashoffset:0}
-footer{background:#073b4c;padding-top:4vw;padding-bottom:3vw}
+footer{background:#14213d;padding-top:4vw;padding-bottom:3vw}
 .foot-title{font:400 19vw/.94 DM;letter-spacing:-.045em;text-align:center;opacity:.93;margin-left:-1vw}
 footer .grid{grid-template-columns:1fr .7fr 1.2fr;border-block:1px solid #ece0ce4d;padding:3vw 0}
 footer .grid>div>small{color:#ddcbaa}
@@ -237,7 +237,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 header{
  position:fixed;inset:0 0 auto;z-index:9;
  height:clamp(82px,10svh,106px);padding:0 var(--pad);
- color:#fffdf6;background:#073b4c;
+ color:#fffdf6;background:#14213d;
  transition:height .45s,background .4s,box-shadow .4s
 }
 body.inner{padding-top:clamp(82px,10svh,106px)}
@@ -245,7 +245,7 @@ header .logo{color:inherit;font-size:clamp(23px,1.94vw,36px);letter-spacing:.21e
 header .logo small{font-size:.29em;letter-spacing:.09em;margin-top:7px}
 .home header:not(.compact):not(:has(nav.open)){background:linear-gradient(#110d0b80,transparent)}
 header:after{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;background:#fff5;transition:opacity .4s}
-header.compact{height:68px;background:#073b4cf7;backdrop-filter:blur(19px);box-shadow:0 6px 18px #0001}
+header.compact{height:68px;background:#14213df7;backdrop-filter:blur(19px);box-shadow:0 6px 18px #0001}
 header.compact:after{opacity:0}
 header.compact .logo{font-size:23px}
 nav{gap:clamp(16px,2vw,46px)}
@@ -277,7 +277,7 @@ nav a:after{background:#e9d3aa;bottom:-7px}
  header,header.compact{height:72px}
  body.inner{padding-top:72px}
  .booking{padding:10px 16px;margin-left:auto;margin-right:21px}
- nav.open{background:#073b4c;padding:18px var(--pad) 30px;gap:0;box-shadow:0 16px 28px #0002;max-height:calc(100svh - 72px);overflow:auto;align-items:stretch}
+ nav.open{background:#14213d;padding:18px var(--pad) 30px;gap:0;box-shadow:0 16px 28px #0002;max-height:calc(100svh - 72px);overflow:auto;align-items:stretch}
  nav.open a{font:30px Book;padding:10px 0;border-bottom:1px solid #fff2}
  nav.open a:after{display:none}
  nav.open a[aria-current]{color:#f7deb3}
@@ -329,7 +329,7 @@ html:has(dialog[open]){overflow:hidden}
 .expert-head h2{margin:0}
 .expert-head a{margin-bottom:.7vw}
 .panes{display:flex;height:clamp(465px,39vw,710px);gap:6px}
-.pane{position:relative;isolation:isolate;flex:1;min-width:0;overflow:hidden;background:#073b4c;color:white;transition:flex .85s cubic-bezier(.25,.8,.22,1)}
+.pane{position:relative;isolation:isolate;flex:1;min-width:0;overflow:hidden;background:#14213d;color:white;transition:flex .85s cubic-bezier(.25,.8,.22,1)}
 .pane.featured{flex:6.1}
 .pane img,.pane:after,.pane>button{position:absolute;width:100%;height:100%;inset:0}
 .pane img{z-index:-2;object-fit:cover;filter:saturate(.68);transition:transform 1.4s,filter .8s;transform:scale(1.08)}
