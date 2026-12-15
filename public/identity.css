@@ -423,3 +423,11 @@
 @media(prefers-reduced-motion:no-preference){.contact-intro{animation:arrive .9s ease-out both}.contact-visual img{animation:approach 1.7s ease-out both}}
 @media(max-width:900px){.contact-main{grid-template-columns:1fr 1.4fr;gap:4vw}}
 @media(max-width:740px){.contact-opening,.contact-main,.contact-location{grid-template-columns:1fr;gap:0}.contact-visual{aspect-ratio:1.5;min-height:0}.contact-intro{padding:40px var(--pad)}.inner .contact-intro h1{font-size:clamp(52px,12vw,80px)}.contact-main,.contact-location{gap:35px}.enquiry-panel form{grid-template-columns:1fr}}
+
+/* Original Reckon identity, with high contrast wordmark for dark navigation. */
+.logo.original-brand{gap:.34em;letter-spacing:.08em;color:#fffaf0}
+.logo.original-brand>svg{width:1.05em;height:1.9em;flex:none}
+.logo.original-brand>.original-wordmark{position:relative;border:0;padding:0 .22em .25em 0;font-weight:800;line-height:1.1;isolation:isolate}
+.logo.original-brand small{font-size:.25em;letter-spacing:.045em;margin-top:.25em;white-space:nowrap}
+.logo.original-brand .brand-swoosh{position:absolute;inset:-.16em -.16em -.15em 0;width:calc(100% + .16em);height:calc(100% + .31em);pointer-events:none;z-index:-1}
+@media(max-width:740px){.logo.original-brand{gap:.25em;letter-spacing:.06em}.logo.original-brand>svg{height:1.75em;width:1em}}

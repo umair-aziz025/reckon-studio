@@ -1,8 +1,8 @@
-// Vector adaptation of the approved architectural R logo.
-const portal='M108 101L88 99H67V31L59 38 57 37 44 51 48 53V67 53L55 46 56 47V99L46 100V63L36 58 23 72V104L4 109 23 106 56 102 79 101Z M34 68V102L27 103V75Z M39 2V48C48 28 65 15 83 15H90C102 15 108 25 108 38S98 55 93 55L74 56 110 101 140 104 106 67C121 61 129 49 129 34S117 2 97 2Z'
-export const monogram=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 112" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${portal}"/></svg>`
-export const favicon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="20" fill="#102c29"/><path transform="translate(8 24)" fill="#e9d1a5" fill-rule="evenodd" d="${portal}"/></svg>`
-export const brand=`<a class="logo reckon-brand" aria-label="Reckon Architecture and Construction — Home" href="/">${monogram}<span>RECKON<small>Architecture &amp; Construction</small></span></a>`
+// Responsive vector interpretation of the supplied Reckon identity.
+const symbol='<path fill="#087e9d" d="M35 2C49 16 47 22 36 35C25 48 11 57 11 72L2 63C0 47 19 35 29 22C35 14 37 8 35 2Z"/><circle cx="29" cy="53" r="12" fill="#c51d20"/><path fill="#087e9d" d="M49 38C62 51 60 58 49 71C38 84 26 93 27 105L18 97C13 83 29 70 40 57C46 49 50 44 49 38Z"/>'
+export const monogram=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 108" aria-hidden="true">${symbol}</svg>`
+export const favicon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="20" fill="#f7f5ee"/><g transform="translate(33 10)">${symbol}</g></svg>`
+export const brand=`<a class="logo reckon-brand original-brand" aria-label="Reckon Architecture and Construction — Home" href="/">${monogram}<span class="original-wordmark">RECKON<small>Architecture &amp; Construction</small><svg class="brand-swoosh" viewBox="0 0 250 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9aa37" d="M120 3C204 -7 253 17 248 43C243 72 180 91 99 88C45 86 9 70 5 48C18 73 55 80 102 80C172 80 234 62 236 40C239 17 193 2 120 3Z"/></svg></span></a>`
 export function profiles(team,esc){
  return `<section class="studio-team">
  <div class="team-intro">
