@@ -56,17 +56,15 @@ return ''
 export function page(db,p){
 let dSEO=null;let heading=nav[p],desc='Reckon Architecture & Construction offers architectural design, interior design, engineering, construction and site supervision services in Mirpur, Azad Jammu & Kashmir.',photo='grand-arch-villa-angle',html=''
 const {projects,services,team,reviews,insights}=db
-const about=`<section class="split about home-about" aria-labelledby="home-about-title"><div class="duo about-imagery"><div class="about-primary" data-home-reveal data-motion="image">${img('kitchen-island','Reckon kitchen design with an island and linear lighting')}</div><div class="about-detail" data-home-reveal data-motion="image" data-motion-delay="2">${img('geometric-residence-angle','Contemporary Reckon residential design')}</div><span class="about-image-index" aria-hidden="true">01 / THE ART OF LIVING</span></div><div class="about-story">${label('About Reckon')}<h2 id="home-about-title"><span class="about-title-line" data-home-reveal>Designed around</span> <i class="about-title-line" data-home-reveal data-motion-delay="1">your day.</i></h2><p data-home-reveal data-motion-delay="2">At Reckon Architecture & Construction, our architects, interior designers and engineers work together in Mirpur. We plan a room around the people who use it, from where morning light falls to how the joinery meets the floor.</p><div class="about-story-action" data-home-reveal data-motion-delay="3">${button('/about','Discover Our Story')}<span aria-hidden="true" class="about-story-mark">R / 01</span></div></div></section>`
 if(p==='/'){
 heading='Reckon Architecture & Construction | Architects in Mirpur AJK'
 html=`${hero(projects,path,esc)}
-${about}
+${journal(insights,esc,path)}
 <section class="dark home-portfolio" id="work" aria-labelledby="home-work-title"><div class="home-work-intro"><div><div data-home-reveal>${label('Portfolio · A curated selection')}</div><h2 id="home-work-title"><span data-home-reveal>Selected</span> <i data-home-reveal data-motion-delay="1">Works.</i></h2></div><div class="home-work-aside" data-home-reveal data-motion-delay="2"><p>Spaces shaped by thoughtful design, light and material. Explore real Reckon architecture and interior design projects through our design visualizations.</p><a class="textlink" href="/projects">Explore All Projects <span aria-hidden="true">↗</span></a></div></div><div class="home-work-gallery">${projects.slice(0,4).map((d,i)=>`<a class="home-work-card home-work-card--${i+1}" href="${path('projects',d)}" data-home-reveal data-motion="card" data-motion-delay="${i%3}"><div class="home-work-media">${img(d.image,d.title)}<span class="home-work-image-caption">0${i+1} / ${esc(d.category)}</span><span class="home-work-explore" aria-hidden="true">↗</span></div><div class="home-work-description"><div><small>${esc(d.category)} · ${d.concept?'AI concept':esc(d.status||'Project')}</small><h3>${esc(d.title)}</h3></div><span class="home-work-index" aria-hidden="true">0${i+1}</span></div></a>`).join('')}</div><div class="home-work-footer" data-home-reveal><span>RECKON / ARCHITECTURE & CONSTRUCTION</span><a href="/projects">Discover the portfolio <span aria-hidden="true">↗</span></a></div></section>
 ${interiors}
 ${expertise(services,path,esc)}
 ${approach}
-${reviews.length?'<section><h2>Client reflections</h2>'+reviews.map(d=>copy(d.text)+label(d.title)).join('')+'</section>':''}
-${journal(insights,esc,path)}`
+${reviews.length?'<section><h2>Client reflections</h2>'+reviews.map(d=>copy(d.text)+label(d.title)).join('')+'</section>':''}`
 }else if(p==='/about')html=studioStory(studio,esc)+approach
 else if(p==='/team')html=profiles(team,esc)
 else if(p==='/projects')html=collection(projects,path,esc)

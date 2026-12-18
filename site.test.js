@@ -41,6 +41,9 @@ test('Reckon pages, content editor and form handling',async t=>{
       assert.ok(heroLinks.every(link=>paths.includes(link)))
       assert.doesNotMatch(html,/Hillside Lounge|Brick Crescent|AI concept/)
       assert.match(html,/View White Kitchen/)
+      assert.doesNotMatch(html,/class="split about home-about"/)
+      assert.equal([...html.matchAll(/id="journal"/g)].length,1)
+      assert.ok(html.indexOf('id="journal"')<html.indexOf('id="work"'),'Insights precede selected works')
     }
     if(p==='/projects'){
       assert.match(html,/data-mode="list"/)
