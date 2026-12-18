@@ -105,7 +105,6 @@
 #scene img{filter:none;object-position:50% 50%;transition:opacity 1.15s cubic-bezier(.2,.65,.3,1)}
 #scene img.current{animation:drift 12s ease-out both}
 .position:before{width:25%}
-.controls .hero-play{font-size:16px}
 #caption{line-height:1.35;text-wrap:balance}
 .featurePhoto img{aspect-ratio:16/9;object-position:center}
 .featurePhoto [data-piece="0"]{--x:53%;--y:12%}
@@ -118,10 +117,45 @@
 @media(max-width:740px){
  #scene img{object-position:50% center}
  .controls{flex-wrap:wrap;row-gap:8px}
- .controls .hero-play{width:34px;height:34px}
  #caption{font-size:10px;margin-right:0;max-width:38vw}
  .case-gallery button:first-child img,.case-gallery button img{max-height:none}
 }
 @media(prefers-reduced-motion:reduce){
  #scene img,#scene img.current,.case-gallery img{animation:none!important;transition:none!important;transform:none!important}
 }
+
+
+/* Hero content and navigation share the normal layout flow, never overlap. */
+.hero{height:auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,1fr) auto;align-items:center;gap:clamp(24px,3.3vh,44px);padding-top:clamp(105px,13vh,150px);padding-bottom:clamp(24px,4vh,42px)}
+.hero .heroText{min-width:0;width:100%;align-self:center;padding:0}
+.hero h1{font-size:clamp(52px,min(6.2vw,11.2vh),120px);margin-block:.3em .55em}
+.hero .actions{gap:clamp(18px,2.5vw,42px);margin-top:clamp(20px,3vh,32px);flex-wrap:wrap}
+.hero .controls{position:relative;inset:auto;width:100%;min-width:0;align-self:end;gap:12px;flex-wrap:wrap}
+.hero .controls button{flex:none}
+.hero .signature-word{display:inline}
+.hero #caption{margin-right:60px}
+@media(max-width:1080px){.hero h1{font-size:clamp(48px,7.6vw,100px)}}
+@media(max-width:740px){
+ .hero{padding-top:100px;gap:30px;padding-bottom:26px;min-height:max(100svh,570px)}
+ .hero h1{font-size:clamp(34px,9.4vw,68px);margin-block:.45em .7em}
+ .hero h1 .first,.hero h1 .second{white-space:normal}
+ .hero h1 .second{display:flex;flex-wrap:wrap;gap:.16em .22em}
+ .hero .actions{gap:18px;margin-top:22px}
+ .hero .controls{gap:8px}
+ .hero #caption{margin-right:0;max-width:32vw}
+ .hero .position{width:45px;margin-left:0}
+ .hero #number{margin-left:4px}
+}
+@media(max-width:380px){.hero h1{font-size:9.5vw}.hero #caption{flex-basis:100%;max-width:none;text-align:left;margin:0}}
+/* Two coordinated editorial photographs for every Why Reckon option. */
+.workbench{min-height:clamp(570px,48vw,920px);background:#292b2e}
+.workbench:after{display:none}
+.workbench .study-pair{position:absolute;inset:0 0 50px;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;opacity:0;visibility:hidden;transform:scale(1.015);transition:opacity .6s ease,transform .85s ease,visibility .6s}
+.workbench .study-pair.chosen{opacity:1;visibility:visible;transform:scale(1)}
+.study-image{position:relative;overflow:hidden;background:#303438;min-height:0}
+.workbench .study-image img{position:static;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;transform:none}
+.study-image span{position:absolute;bottom:14px;left:14px;background:#17191bbd;color:#fff;padding:5px 10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.workbench figcaption{bottom:16px;left:16px;right:16px;gap:10px}
+@media(max-width:850px){.workbench{min-height:0;aspect-ratio:1/1.03}.workbench figcaption{bottom:15px}.workbench .study-pair{bottom:43px}}
+@media(max-width:580px){.workbench{aspect-ratio:1/1.22}.study-image span{bottom:10px;left:10px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.workbench .study-pair{transition:none}}

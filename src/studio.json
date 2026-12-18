@@ -5,42 +5,114 @@
       "text": "Our architects, interior designers and engineers review the same plans. A change to a window can be considered alongside the structure, the view and the furniture below it.",
       "photo": "grand-arch-villa-angle",
       "alt": "Grand Arch Villa exterior visualization",
-      "caption": "Architectural design"
+      "caption": "Architectural design",
+      "photos": [
+        {
+          "image": "why-design-sketch",
+          "alt": "Concept sketch on an architectural drafting desk",
+          "label": "Concept sketch"
+        },
+        {
+          "image": "why-design-site",
+          "alt": "Engineer reviewing a developing residential building on site",
+          "label": "On site"
+        }
+      ]
     },
     {
       "title": "A plan for your routines",
       "text": "Where do guests gather? Who needs a quiet place to work? We use those answers, your budget and the shape of your plot to plan the rooms.",
       "photo": "kitchen-entrance",
       "alt": "White Kitchen layout from the entrance",
-      "caption": "Space planning"
+      "caption": "Space planning",
+      "photos": [
+        {
+          "image": "why-routines-plan",
+          "alt": "Residential floor plan with furniture layout and circulation",
+          "label": "Space planning"
+        },
+        {
+          "image": "why-routines-room",
+          "alt": "A finished open-plan living and dining room",
+          "label": "Daily living"
+        }
+      ]
     },
     {
       "title": "Materials that suit the room",
       "text": "We compare samples in the room’s own light and talk through how each finish will wear, what it costs and how to care for it.",
       "photo": "kitchen-storage",
       "alt": "Kitchen cabinetry and contrasting worktops",
-      "caption": "Material selection"
+      "caption": "Material selection",
+      "photos": [
+        {
+          "image": "why-materials-samples",
+          "alt": "A selection of stone, timber, metal and fabric samples",
+          "label": "Material samples"
+        },
+        {
+          "image": "why-materials-installed",
+          "alt": "Interior with coordinated limestone, timber and linen finishes",
+          "label": "In the room"
+        }
+      ]
     },
     {
       "title": "Details resolved early",
       "text": "We plan the junctions while the drawings are still on the table. That includes how a door meets timber panelling and where a light fitting sits above the dining table.",
       "photo": "kitchen-worktop",
       "alt": "Kitchen island and integrated ceiling lighting",
-      "caption": "Detail design"
+      "caption": "Detail design",
+      "photos": [
+        {
+          "image": "why-details-drawing",
+          "alt": "Architectural technical drawing showing a door and panel junction",
+          "label": "Technical detail"
+        },
+        {
+          "image": "why-details-finish",
+          "alt": "Finished timber door and panel junction with integrated lighting",
+          "label": "Finished detail"
+        }
+      ]
     },
     {
       "title": "Supervision on site",
       "text": "Our team checks the work against the agreed drawings and coordinates trades at key stages, including before plaster or tiling covers the work.",
       "photo": "site",
       "alt": "A site engineer comparing drawings with the building in progress",
-      "caption": "Site review"
+      "caption": "Site review",
+      "photos": [
+        {
+          "image": "why-supervision-structural",
+          "alt": "Engineer inspecting the structure and reinforcement on site",
+          "label": "Structure review"
+        },
+        {
+          "image": "why-supervision-finishes",
+          "alt": "Supervisor checking tiled wall finishes with a level",
+          "label": "Finishing check"
+        }
+      ]
     },
     {
       "title": "Clear decisions at every stage",
       "text": "When a change comes up, we explain the options and discuss the effect on cost and timing with you before the work moves forward.",
       "photo": "geometric-residence-angle",
       "alt": "Contemporary house visualization from the street",
-      "caption": "Design visualization"
+      "caption": "Design visualization",
+      "photos": [
+        {
+          "image": "why-decisions-options",
+          "alt": "Designer and client comparing plans and finish options",
+          "label": "Compare options"
+        },
+        {
+          "image": "why-decisions-review",
+          "alt": "Architect and client reviewing a three-dimensional concept",
+          "label": "Review together"
+        }
+      ]
     }
   ],
   "steps": [

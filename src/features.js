@@ -1,11 +1,20 @@
-export const signature=`<span class="signature">Excellence.<svg aria-hidden="true" viewBox="0 0 430 36"><path pathLength="1" d="M6 29 Q140 -2 415 10 Q298 8 192 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></span>`
+export const signature=`<span class="signature"><span class="signature-word">Excellence.</span><svg aria-hidden="true" viewBox="0 0 430 36"><path pathLength="1" d="M6 29 Q140 -2 415 10 Q298 8 192 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></span>`
 export function hero(projects,path,esc){
  const featured=[projects[1],projects[0],projects[2],projects[4]].filter(Boolean)
  if(!featured.length)return ''
  const count=String(featured.length).padStart(2,'0')
- return `<div class="hero" aria-label="Featured Reckon projects">
+ const messages=[
+ ['Architecture / Interiors / Construction','Designing','Spaces.','Building','Excellence.','From house design and interiors to structural engineering and construction, our Mirpur, AJK studio shapes spaces around your vision.'],
+ ['Interior design','Thoughtful','Interiors.','Everyday','Comfort.','Discover considered layouts, refined materials and lighting that make everyday living feel effortless.'],
+ ['Contemporary architecture','Modern','Forms.','Timeless','Character.','Thoughtful residential architecture brings proportion, material and light together to create a distinctive home.'],
+ ['Classical architecture','Classical','Lines.','Lasting','Elegance.','Balanced proportions and enduring details give each residential design its own unmistakable character.']
+ ]
+ return `<div class="hero" aria-label="Featured Reckon projects" data-autoplay="5000">
 <div id="scene">
-${featured.map((d,i)=>`<img class="${i?'':'current'}" src="/images/${encodeURIComponent(d.image)}.webp" alt="${esc(d.title)} – Reckon design visualization" data-title="${esc(d.title)}" data-href="${path('projects',d)}" aria-hidden="${!!i}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join('')}
+${featured.map((d,i)=>{
+ const [label,lead,accent,verb,ending,copy]=messages[i]
+ return `<img class="${i?'':'current'}" src="/images/${encodeURIComponent(d.image)}.webp" alt="${esc(d.title)} – Reckon design visualization" data-title="${esc(d.title)}" data-href="${path('projects',d)}" data-label="${esc(label)}" data-lead="${esc(lead)}" data-accent="${esc(accent)}" data-verb="${esc(verb)}" data-ending="${esc(ending)}" data-copy="${esc(copy)}" aria-hidden="${!!i}" ${i?'decoding="async"':'fetchpriority="high"'}>`
+}).join('')}
 </div>
 <div class="heroText"><small class="label">Architecture / Interiors / Construction</small>
 <h1><span class="first"><span>Designing</span> <i>Spaces.</i></span> <span class="second"><i>Building</i> ${signature}</span></h1>
@@ -13,7 +22,6 @@ ${featured.map((d,i)=>`<img class="${i?'':'current'}" src="/images/${encodeURICo
 <div class="actions"><a class="btn" href="#work">Explore Our Projects</a><a href="/consultation">Book a Consultation</a></div></div>
 <div class="controls" aria-label="Featured project controls">
 <button data-slide="-1" aria-label="Previous image">←</button><button data-slide="1" aria-label="Next image">→</button>
-<button class="hero-play" aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
 <small id="number">01 / ${count}</small><span class="position"></span>
 <a id="caption" href="${path('projects',featured[0])}">${esc(featured[0].title)}</a></div></div>`
 }

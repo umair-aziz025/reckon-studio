@@ -24,17 +24,13 @@ if($('.hero h1')&&'IntersectionObserver' in window){
 all('nav a').find(a=>a.pathname===(location.pathname.replace(/\/$/,'')||'/'))?.setAttribute('aria-current','page')
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
 if($('#scene')){
- const slides=all('#scene img'),hero=$('.hero'),play=$('.hero-play')
- let at=0,touch,timer,paused=calm.matches,hover=false,focused=false,inView=true
+ const slides=all('#scene img'),hero=$('.hero'),heading=hero.querySelector('h1')
+ const controls=hero.querySelector('.controls'),text=hero.querySelector('.heroText')
+ let at=0,touch,timer,hover=false,focused=false,inView=true
  const pad=n=>String(n).padStart(2,'0')
  function schedule(){
   clearTimeout(timer)
-  if(!paused&&!hover&&!focused&&inView&&!document.hidden&&slides.length>1)timer=setTimeout(()=>change(1),7200)
- }
- function updatePlay(){
-  play.setAttribute('aria-pressed',String(paused))
-  play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')
-  play.firstElementChild.textContent=paused?'▶':'Ⅱ'
+  if(!calm.matches&&!hover&&!focused&&inView&&!document.hidden&&slides.length>1)timer=setTimeout(()=>change(1),Number(hero.dataset.autoplay)||5000)
  }
  function change(dir){
   at=(at+dir+slides.length)%slides.length
@@ -42,20 +38,32 @@ if($('#scene')){
    el.classList.toggle('current',i===at)
    el.setAttribute('aria-hidden',String(i!==at))
   })
+  const slide=slides[at].dataset
   $('#number').textContent=pad(at+1)+' / '+pad(slides.length)
-  $('#caption').textContent=slides[at].dataset.title
-  $('#caption').href=slides[at].dataset.href
+  $('#caption').textContent=slide.title
+  $('#caption').href=slide.href
   $('.position').style.setProperty('--slide',(at*100)+'%')
+  text.querySelector('.label').textContent=slide.label
+  heading.querySelector('.first span').textContent=slide.lead
+  heading.querySelector('.first i').textContent=slide.accent
+  heading.querySelector('.second i').textContent=slide.verb
+  heading.querySelector('.signature-word').textContent=slide.ending
+  text.querySelector('p').textContent=slide.copy
+  if(!calm.matches){
+   heading.classList.add('out-of-view')
+   void heading.offsetWidth
+   heading.classList.remove('out-of-view')
+   for(const el of [text.querySelector('.label'),text.querySelector('p')])el.animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:650,easing:'ease-out'})
+  }
   schedule()
  }
  all('.controls [data-slide]').forEach(el=>el.onclick=()=>change(Number(el.dataset.slide)))
- play.onclick=()=>{paused=!paused;updatePlay();schedule()}
- hero.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}})
- hero.addEventListener('pointerleave',()=>{hover=false;schedule()})
- hero.addEventListener('focusin',()=>{focused=true;schedule()})
- hero.addEventListener('focusout',e=>{focused=hero.contains(e.relatedTarget);schedule()})
+ controls.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}})
+ controls.addEventListener('pointerleave',()=>{hover=false;schedule()})
+ hero.addEventListener('focusin',()=>{focused=!!hero.querySelector(':focus-visible');schedule()})
+ hero.addEventListener('focusout',e=>{focused=!!e.relatedTarget&&hero.contains(e.relatedTarget)&&e.relatedTarget.matches(':focus-visible');schedule()})
  document.addEventListener('visibilitychange',schedule)
- calm.addEventListener?.('change',()=>{paused=calm.matches;updatePlay();schedule()})
+ calm.addEventListener?.('change',schedule)
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule()},{threshold:.15}).observe(hero)
  hero.addEventListener('touchstart',e=>touch=e.touches[0],{passive:true})
  hero.addEventListener('touchend',e=>{
@@ -64,8 +72,9 @@ if($('#scene')){
   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.clientY))change(dx<0?1:-1)
   touch=null
  })
- updatePlay();schedule()
+ schedule()
 }
+
 if($('.detail')){
  const details=[
   ['Lighting','Layered lighting','kitchen-entrance','A geometric linear pendant sits above the island, with recessed ceiling lights and daylight from the window. The lighting layers help define the work and dining areas.'],
@@ -199,16 +208,15 @@ if(ga){
 const benefits=all('.principle button')
 benefits.forEach((button,i)=>{
  button.onclick=()=>{
-  const opened=button.getAttribute('aria-expanded')==='true'
+  if(button.getAttribute('aria-expanded')==='true')return
   benefits.forEach((item,n)=>{
-   const active=!opened&&i===n
+   const active=i===n
    item.setAttribute('aria-expanded',active)
    document.getElementById(item.getAttribute('aria-controls')).setAttribute('aria-hidden',!active)
   })
-  if(opened)return
-  all('.workbench img').forEach((image,n)=>{
-   image.classList.toggle('chosen',i===n)
-   image.setAttribute('aria-hidden',i!==n)
+  all('.workbench .study-pair').forEach((pair,n)=>{
+   pair.classList.toggle('chosen',i===n)
+   pair.setAttribute('aria-hidden',i!==n)
   })
   const caption=$('.study-name')
   caption.textContent=document.getElementById(button.getAttribute('aria-controls')).dataset.caption

@@ -38,8 +38,8 @@ export function reasons(items,esc){
  return `<section class="reasons" id="why-reckon">
   <div class="reason-heading"><small class="label">Why Reckon</small><h2>One team, <br><i>from sketch to site.</i></h2></div>
   <figure class="workbench">
-   ${items.map((d,i)=>`<img class="${i?'':'chosen'}" src="/images/${d.photo}.webp" loading="lazy" alt="${esc(d.alt)}" aria-hidden="${!!i}">`).join('')}
-   <figcaption><small>Design &amp; process</small><span aria-hidden="true"></span><small class="study-name">${esc(items[0].caption)}</small></figcaption>
+   ${items.map((d,i)=>`<div class="study-pair ${i?'':'chosen'}" aria-hidden="${!!i}">${d.photos.map(photo=>`<div class="study-image"><img src="/images/${esc(photo.image)}.webp" loading="lazy" decoding="async" alt="${esc(photo.alt)}"><span>${esc(photo.label)}</span></div>`).join('')}</div>`).join('')}
+   <figcaption><small>Illustrative process imagery</small><span aria-hidden="true"></span><small class="study-name">${esc(items[0].caption)}</small></figcaption>
   </figure>
   <div class="principles">
   ${items.map((d,i)=>`<article class="principle">
