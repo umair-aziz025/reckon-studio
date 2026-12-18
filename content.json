@@ -68,7 +68,7 @@
   ],
   "projects": [
     {
-      "title": "White Kitchen",
+      "title": "Kitchen 3D",
       "image": "kitchen-island",
       "category": "Interior Design",
       "style": "Contemporary minimalism",
@@ -82,10 +82,11 @@
         "kitchen-storage",
         "kitchen-entrance"
       ],
-      "video": ""
+      "video": "",
+      "slug": "white-kitchen"
     },
     {
-      "title": "Grand Arch Villa",
+      "title": "Front Elevation — Online Client",
       "image": "grand-arch-villa-angle",
       "category": "Residential",
       "style": "Neoclassical architecture",
@@ -98,10 +99,11 @@
         "grand-arch-villa-front",
         "grand-arch-villa-side"
       ],
-      "video": ""
+      "video": "",
+      "slug": "grand-arch-villa"
     },
     {
-      "title": "Geometric Residence",
+      "title": "Ahmad Jamal",
       "image": "geometric-residence-front",
       "category": "Residential",
       "style": "Contemporary architecture",
@@ -113,10 +115,11 @@
       "gallery": [
         "geometric-residence-angle"
       ],
-      "video": ""
+      "video": "",
+      "slug": "geometric-residence"
     },
     {
-      "title": "Courtyard Mosque",
+      "title": "Jamia Masjid Bangrila",
       "image": "courtyard-mosque-approach",
       "category": "Mosque & Religious",
       "style": "Islamic architecture",
@@ -129,10 +132,11 @@
         "courtyard-mosque-facade",
         "courtyard-mosque-entry"
       ],
-      "video": ""
+      "video": "",
+      "slug": "courtyard-mosque"
     },
     {
-      "title": "Classical Estate",
+      "title": "Kalri Jatla",
       "image": "classical-estate-front",
       "category": "Residential",
       "style": "Mediterranean-inspired classical architecture",
@@ -145,10 +149,11 @@
         "classical-estate-columnade",
         "classical-estate-side"
       ],
-      "video": ""
+      "video": "",
+      "slug": "classical-estate"
     },
     {
-      "title": "Timber Accent House",
+      "title": "Sajad Sab",
       "image": "timber-accent-house-front",
       "category": "Exterior & Elevation",
       "style": "Contemporary architecture",
@@ -160,7 +165,8 @@
       "gallery": [
         "timber-accent-house-angle"
       ],
-      "video": ""
+      "video": "",
+      "slug": "timber-accent-house"
     },
     {
       "title": "Terracotta Roof House",
@@ -176,7 +182,7 @@
       "video": ""
     },
     {
-      "title": "Stone Accent Residence",
+      "title": "Ashfaq Sab D4 Renovation",
       "image": "stone-accent-residence-front",
       "category": "Exterior & Elevation",
       "style": "Contemporary classical architecture",
@@ -188,7 +194,8 @@
       "gallery": [
         "stone-accent-residence-angle"
       ],
-      "video": ""
+      "video": "",
+      "slug": "stone-accent-residence"
     }
   ],
   "team": [
