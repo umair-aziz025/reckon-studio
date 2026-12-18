@@ -16,6 +16,11 @@ test('Reckon pages, content editor and form handling',async t=>{
   const get=(path,options)=>fetch('http://127.0.0.1:'+server.address().port+path,options)
   const paths=routes(db)
   assert.equal(db.services.length,13)
+  assert.equal(db.projects.length,8)
+  const projectImages=db.projects.flatMap(d=>[d.image,...d.gallery])
+  assert.equal(projectImages.length,20)
+  assert.equal(new Set(projectImages).size,20)
+  assert.ok(db.projects.every(d=>!d.concept&&d.status==='Design visualization'))
   assert(paths.includes('/services/interior-design'))
   assert(paths.includes('/services/turnkey-solutions'))
   const assets=new Set()
@@ -31,6 +36,11 @@ test('Reckon pages, content editor and form handling',async t=>{
       assert.match(html,/<h3>Finishing &amp; Handover/)
       assert.match(html,/class="detail"/)
       assert.doesNotMatch(html,/ style="/)
+      const heroLinks=[...html.matchAll(/data-href="(\/projects\/[^"]+)"/g)].map(m=>m[1])
+      assert.equal(heroLinks.length,4)
+      assert.ok(heroLinks.every(link=>paths.includes(link)))
+      assert.doesNotMatch(html,/Hillside Lounge|Brick Crescent|AI concept/)
+      assert.match(html,/View White Kitchen/)
     }
     if(p==='/projects'){
       assert.match(html,/data-mode="list"/)
@@ -55,6 +65,13 @@ test('Reckon pages, content editor and form handling',async t=>{
       }
       assert.match(html,/class="partners"/)
       assert.match(html,/class="cta"/)
+    }
+    if(p.startsWith('/projects/')){
+      const d=db.projects.find(d=>p.endsWith('/'+d.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')))
+      assert.ok(d)
+      assert.equal([...html.matchAll(/aria-label="Enlarge image \d+"/g)].length,1+d.gallery.length)
+      assert.match(html,/Design visualization/)
+      assert.doesNotMatch(html,/AI concept|Illustrative only|imagined setting/)
     }
     if(p==='/services/interior-design')assert.match(html,/Our interior design services/)
     for(const [,link] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g))assets.add(link)
@@ -91,3 +108,4 @@ test('Reckon pages, content editor and form handling',async t=>{
   assert.equal((await submit()).status,503)
   console.log(paths.length,'pages checked')
 })
+

@@ -1,12 +1,12 @@
 // Match the service URLs, so editing the collection order keeps each group intact.
 const disciplines=[
- {name:'Interiors',image:'lounge',alt:'Walnut panelling, a pleated pendant and a view across the hills',
+ {name:'Interiors',image:'kitchen-island',alt:'Reckon kitchen with an island and modern ceiling lights',credit:'Reckon project visualization',
   note:'We plan the room around your furniture, then choose the light, materials and finishes that bring it together.',
   links:['interior-design','renovation-remodeling']},
- {name:'Architecture',image:'crescent',alt:'Curved brick stair leading up from a shaded courtyard',
+ {name:'Architecture',image:'grand-arch-villa-angle',alt:'Reckon villa with an arched entrance',credit:'Reckon project visualization',
   note:'We study your plot, the afternoon sun and the views from each room before drawing a plan.',
   links:['architectural-design','residential-architecture','commercial-architecture','religious-architecture','exterior-elevation-design']},
- {name:'Engineering & 3D',image:'model',alt:'A scale model showing a courtyard and the rooms around it',
+ {name:'Engineering & 3D',image:'geometric-residence-angle',alt:'Reckon contemporary residential elevation',credit:'Reckon project visualization',
   note:'Explore proportions in three dimensions and see how the structural frame fits the design.',
   links:['structural-design-engineering','3d-architectural-visualization']},
  {name:'Construction',image:'structure',alt:'Concrete frame of a building overlooking the hills',
@@ -31,7 +31,7 @@ export function serviceIndex(services,path,esc){
  <div class="scope">
  <div class="scope-photo">${groups.map((d,i)=>`<figure class="${i?'':'shown'}" aria-hidden="${!!i}">
  <img src="/images/${d.image}.webp" alt="${d.alt}" ${i?'loading="lazy"':'fetchpriority="high"'}>
- <figcaption><small>0${i+1}　 /　 ${d.name}</small><small>AI concept</small></figcaption>
+ <figcaption><small>0${i+1}　 /　 ${d.name}</small><small>${d.credit||'Illustrative image'}</small></figcaption>
  </figure>`).join('')}</div>
  <div class="scope-topics">
  ${groups.map((d,i)=>`<details name="discipline" ${i?'':'open'}>
@@ -52,7 +52,7 @@ export function studioStory(studio,esc){
   <a class="textlink" href="/team">Meet our team ${arrow}</a>
  </div>
  <div class="studio-arch">
-  <div><img src="/images/studio.webp" alt="A courtyard model on architectural drawings at a sunlit desk" fetchpriority="high"></div>
+  <div><img src="/images/stone-accent-residence-angle.webp" alt="Reckon residential architectural visualization" fetchpriority="high"></div>
   <svg aria-hidden="true" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".8">
    <path d="M-28 253H528M250 -22V523M-15 500H515" stroke-dasharray="4 8" opacity=".6"/>
    <path d="M-12 510V250a262 262 0 0 1 524 0V510M-25 253H1M499 253H525M250 -26V0M-24 500H0M500 500H524"/>
@@ -70,3 +70,4 @@ export function studioStory(studio,esc){
   </div>
  </section>`
 }
+

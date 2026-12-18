@@ -3,12 +3,12 @@
     {
       "title": "Architectural Design",
       "text": "We develop architectural solutions that balance aesthetics, functionality and practical requirements. Our designs reflect the client’s vision while considering site conditions, space utilization and architectural character.",
-      "image": "crescent"
+      "image": "grand-arch-villa-angle"
     },
     {
       "title": "Residential Architecture",
       "text": "We design modern homes, luxury villas, contemporary residences and classical houses, creating personalized spaces that complement our clients’ lifestyles.",
-      "image": "court"
+      "image": "classical-estate-front"
     },
     {
       "title": "Commercial Architecture",
@@ -18,17 +18,17 @@
     {
       "title": "Religious Architecture",
       "text": "We design mosques and religious spaces that combine architectural beauty, cultural identity, functionality and a peaceful environment for worship.",
-      "image": "mosque"
+      "image": "courtyard-mosque-approach"
     },
     {
       "title": "Interior Design",
       "text": "Our interior design services focus on creating comfortable, elegant and functional environments through thoughtful space planning, material selection, lighting, furniture layouts and finishing details.",
-      "image": "lounge"
+      "image": "kitchen-island"
     },
     {
       "title": "Exterior & Elevation Design",
       "text": "We create distinctive building elevations that reflect architectural character through carefully selected materials, proportions, textures, lighting and detailing.",
-      "image": "brick"
+      "image": "geometric-residence-front"
     },
     {
       "title": "Structural Design & Engineering",
@@ -38,7 +38,7 @@
     {
       "title": "3D Architectural Visualization",
       "text": "We provide detailed architectural visualizations that allow clients to experience their proposed spaces before construction begins, helping them make informed design decisions.",
-      "image": "court"
+      "image": "timber-accent-house-front"
     },
     {
       "title": "Construction Services",
@@ -58,122 +58,136 @@
     {
       "title": "Renovation & Remodeling",
       "text": "We provide design and renovation solutions to improve existing residential and commercial spaces, enhancing their appearance, functionality and usability.",
-      "image": "kitchen"
+      "image": "kitchen-entrance"
     },
     {
       "title": "Turnkey Solutions",
       "text": "We offer integrated design and construction solutions, providing clients with coordinated support throughout the project lifecycle, from initial consultation to final handover.",
-      "image": "court"
+      "image": "stone-accent-residence-front"
     }
   ],
   "projects": [
     {
-      "title": "Hillside Lounge",
-      "image": "lounge",
+      "title": "White Kitchen",
+      "image": "kitchen-island",
       "category": "Interior Design",
-      "style": "Contemporary",
-      "text": "A wide opening frames the hills beyond Mirpur. The sofa curves towards the terrace, leaving a direct path outside. A pleated pendant softens the light over the seating area.",
-      "materials": "Walnut panelling, espresso marble and ivory bouclé",
-      "status": "Proposed",
-      "scope": "Interior concept",
-      "credit": "Illustrative only",
-      "location": "Mirpur, AJK (imagined setting)",
-      "concept": true,
+      "style": "Contemporary minimalism",
+      "text": "A bright kitchen with clean cabinet fronts, black worktops and a sculptural central island. Linear ceiling lights and daylight from the window create a layered lighting scheme. The four views show the layout from the entrance, island and surrounding work surfaces.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Interior visualization",
+      "concept": false,
       "gallery": [
-        "pendant",
-        "walnut",
-        "boucle"
+        "kitchen-worktop",
+        "kitchen-storage",
+        "kitchen-entrance"
       ],
       "video": ""
     },
     {
-      "title": "Olive Court",
-      "image": "court",
+      "title": "Grand Arch Villa",
+      "image": "grand-arch-villa-angle",
       "category": "Residential",
-      "style": "Contemporary courtyard house",
-      "text": "A family room opens across a pool to a shaded terrace. The upper floor looks back through a screen, giving bedrooms privacy without closing them off from the garden.",
-      "materials": "Pale limestone, patterned timber screens and linen",
-      "status": "Proposed",
-      "scope": "Concept study",
-      "location": "Mirpur, AJK (imagined setting)",
-      "credit": "Illustrative only",
-      "concept": true,
-      "gallery": [],
+      "style": "Neoclassical architecture",
+      "text": "A grand arched entrance sets the tone for the villa, framed by columns, projecting cornices and balconies. The front and oblique views reveal the relationship between the central entrance, wings and covered parking.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Architectural visualization",
+      "concept": false,
+      "gallery": [
+        "grand-arch-villa-front",
+        "grand-arch-villa-side"
+      ],
       "video": ""
     },
     {
-      "title": "The Garden Room",
-      "image": "room",
-      "category": "Interior Design",
-      "style": "Contemporary vernacular",
-      "text": "A low sofa keeps the garden in view. The curved back of a single chair picks up the arch of the door, leaving the centre of the room open for family gatherings.",
-      "materials": "Handwoven wool, walnut and lime plaster",
-      "status": "Proposed",
-      "scope": "Concept study",
-      "location": "Mirpur, AJK (imagined setting)",
-      "credit": "Illustrative only",
-      "concept": true,
-      "gallery": [],
+      "title": "Geometric Residence",
+      "image": "geometric-residence-front",
+      "category": "Residential",
+      "style": "Contemporary architecture",
+      "text": "A composition of white volumes, dark textured panels, vertical timber-toned fins and patterned screens. Two views explore the façade, sheltered parking and upper-level terraces.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Architectural visualization",
+      "concept": false,
+      "gallery": [
+        "geometric-residence-angle"
+      ],
       "video": ""
     },
     {
-      "title": "Brick Crescent",
-      "image": "crescent",
-      "category": "Exterior & Elevation",
-      "style": "Regional modernism",
-      "text": "A sweeping stair draws visitors up from the courtyard. Deep openings leave room for planting to soften the edge of the brickwork.",
-      "materials": "Exposed brick and honed stone",
-      "status": "Proposed",
-      "scope": "Concept study",
-      "location": "Mirpur, AJK (imagined setting)",
-      "credit": "Illustrative only",
-      "concept": true,
-      "gallery": [],
-      "video": ""
-    },
-    {
-      "title": "Masjid Al Noor",
-      "image": "mosque",
+      "title": "Courtyard Mosque",
+      "image": "courtyard-mosque-approach",
       "category": "Mosque & Religious",
-      "style": "Contemporary Islamic",
-      "text": "An arcade shades the walk from the entrance to the prayer hall. A single tree marks a quiet place to pause before entering.",
-      "materials": "Sand-coloured stone and dark timber doors",
-      "status": "Proposed",
-      "scope": "Concept study",
-      "location": "Mirpur, AJK (imagined setting)",
-      "credit": "Illustrative only",
-      "concept": true,
+      "style": "Islamic architecture",
+      "text": "The mosque design brings a white façade, pointed arches, minaret and dome together around a generous approach and courtyard. The views explore the site entrance, courtyard elevation and landscaped approach.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Architectural visualization",
+      "concept": false,
+      "gallery": [
+        "courtyard-mosque-facade",
+        "courtyard-mosque-entry"
+      ],
+      "video": ""
+    },
+    {
+      "title": "Classical Estate",
+      "image": "classical-estate-front",
+      "category": "Residential",
+      "style": "Mediterranean-inspired classical architecture",
+      "text": "A symmetrical entrance, classical columns, repeating arches and terracotta roof tiles define the estate. The front and side elevations show how the architecture wraps around the grounds.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Architectural visualization",
+      "concept": false,
+      "gallery": [
+        "classical-estate-columnade",
+        "classical-estate-side"
+      ],
+      "video": ""
+    },
+    {
+      "title": "Timber Accent House",
+      "image": "timber-accent-house-front",
+      "category": "Exterior & Elevation",
+      "style": "Contemporary architecture",
+      "text": "A contemporary elevation with a pronounced frame, glazed balcony, warm timber-toned cladding and lighting integrated into the façade. The alternate angle shows the vertical glazing and side elevation.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Architectural visualization",
+      "concept": false,
+      "gallery": [
+        "timber-accent-house-angle"
+      ],
+      "video": ""
+    },
+    {
+      "title": "Terracotta Roof House",
+      "image": "terracotta-roof-house-front",
+      "category": "Residential",
+      "style": "Classical residential architecture",
+      "text": "Layered terracotta roofs, arched upper-floor openings and decorative columns give this residential elevation its distinctive character. The front view also shows the boundary treatment and covered entrance.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Architectural visualization",
+      "concept": false,
       "gallery": [],
       "video": ""
     },
     {
-      "title": "Atelier 47",
-      "image": "shop",
-      "category": "Commercial",
-      "style": "Minimal retail",
-      "text": "Clothing hangs along the perimeter, leaving a clear line of sight through the arch. Warm metalwork echoes the embroidery on display.",
-      "materials": "Brushed brass, textured plaster and travertine",
-      "status": "Proposed",
-      "scope": "Concept study",
-      "location": "Mirpur, AJK (imagined setting)",
-      "credit": "Illustrative only",
-      "concept": true,
-      "gallery": [],
-      "video": ""
-    },
-    {
-      "title": "The Walnut Kitchen",
-      "image": "kitchen",
-      "category": "Interior Design",
-      "style": "Warm minimalism",
-      "text": "Full-height cupboards gather the appliances along one wall. A broad island faces the garden so preparing dinner and chatting can share the same space.",
-      "materials": "Walnut veneer and veined marble",
-      "status": "Proposed",
-      "scope": "Concept study",
-      "location": "Mirpur, AJK (imagined setting)",
-      "credit": "Illustrative only",
-      "concept": true,
-      "gallery": [],
+      "title": "Stone Accent Residence",
+      "image": "stone-accent-residence-front",
+      "category": "Exterior & Elevation",
+      "style": "Contemporary classical architecture",
+      "text": "A pale façade combines stone-textured panels, stepped cornices, tall windows and ornamental balcony railings. The front and corner views highlight the elevation and landscaped boundary.",
+      "status": "Design visualization",
+      "credit": "Reckon",
+      "scope": "Architectural visualization",
+      "concept": false,
+      "gallery": [
+        "stone-accent-residence-angle"
+      ],
       "video": ""
     }
   ],
@@ -189,8 +203,8 @@
       "title": "Muhammad Zain",
       "role": "Interior Designer",
       "text": "Muhammad Zain plans rooms around the way you live. He brings furniture, lighting and finishes together, from the position of a reading chair to the grain of the walnut beside it.",
-      "image": "finishes",
-      "alt": "Stone, walnut and fabric samples on a floor plan"
+      "image": "kitchen-island",
+      "alt": "Reckon kitchen interior visualization"
     },
     {
       "title": "Maqbool Ahmed",
@@ -210,15 +224,15 @@
       "title": "Rehan Ali",
       "role": "Social Media Content Manager",
       "text": "Rehan shares the studio’s work through photographs, short films and project updates. He follows a design from the drawing table to the site, showing how the details come together.",
-      "image": "story",
-      "alt": "A camera framing a sunlit lounge with a pleated pendant"
+      "image": "geometric-residence-angle",
+      "alt": "Reckon residential architectural visualization"
     }
   ],
   "reviews": [],
   "insights": [
     {
       "title": "Plan the kitchen before choosing the stone",
-      "image": "kitchen",
+      "image": "kitchen-entrance",
       "category": "Interiors",
       "text": "Draw the route from the grocery bags to the fridge, then to the sink and worktop. Does anyone crossing the kitchen to reach the garden interrupt that route?\n\nMark the island on the floor with tape. Open the dishwasher and pull out a chair at the same time. Move the tape until both can happen comfortably. Now take those dimensions to the stone supplier.",
       "video": ""
@@ -226,7 +240,7 @@
     {
       "title": "Where should a pendant hang?",
       "category": "Lighting",
-      "image": "pendant",
+      "image": "kitchen-worktop",
       "summary": "Start with the furniture plan and the view from your seat.",
       "text": "A pendant can sit in the centre of the ceiling and still feel misplaced. Mark the table or seating area on the plan first. In an open living room, the centre of that group may be some distance from the centre of the room.\n\nCut a circle of paper to the diameter of the shade. Ask someone to hold it at the proposed height while you sit on the sofa, move to the doorway and look towards the windows. Check whose face, artwork or view it hides.\n\nLook at the shade again after sunset. A translucent shade can brighten the whole room, while an opaque one can leave the edges in shadow. Decide whether you need light for conversation, reading or both before choosing the fitting.",
       "video": ""
@@ -241,7 +255,7 @@
     },
     {
       "title": "Follow the afternoon light",
-      "image": "finishes",
+      "image": "kitchen-storage",
       "category": "Materials",
       "text": "Take two finish samples into the room they are intended for. Stand wall finishes upright and lay floor finishes flat, next to each other.\n\nCompare them in morning light, late afternoon and under your chosen lamps. Look at the shadows as well as the highlights. A polished surface that feels quiet at noon can reflect glare directly into a seat later in the day.",
       "video": "",

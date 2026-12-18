@@ -27,7 +27,7 @@ export function footer({logo,links,address,contacts,mail,whatsapp}){
    </div>
   </div>
   <div class="fineprint">
-   <div>© ${new Date().getFullYear()} Reckon Architecture &amp; Construction.<span>Studio imagery includes AI-generated concepts.</span></div>
+   <div>© ${new Date().getFullYear()} Reckon Architecture &amp; Construction.<span>Portfolio images are Reckon project visualizations. Some supporting process imagery is illustrative.</span></div>
    <div class="policies"><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><button id="analytics" hidden>Analytics preferences</button></div>
    <a class="return" href="#top">Back to top ${icon('up')}</a>
   </div>
@@ -39,7 +39,7 @@ export function reasons(items,esc){
   <div class="reason-heading"><small class="label">Why Reckon</small><h2>One team, <br><i>from sketch to site.</i></h2></div>
   <figure class="workbench">
    ${items.map((d,i)=>`<img class="${i?'':'chosen'}" src="/images/${d.photo}.webp" loading="lazy" alt="${esc(d.alt)}" aria-hidden="${!!i}">`).join('')}
-   <figcaption><small>Studio studies</small><span aria-hidden="true"></span><small class="study-name">${esc(items[0].caption)}</small></figcaption>
+   <figcaption><small>Design &amp; process</small><span aria-hidden="true"></span><small class="study-name">${esc(items[0].caption)}</small></figcaption>
   </figure>
   <div class="principles">
   ${items.map((d,i)=>`<article class="principle">
@@ -68,3 +68,4 @@ export function journal(entries,esc,path,index=false){
  ${index&&entries.length>4?'<div class="archive">'+entries.slice(4).map(d=>story(d)).join('')+'</div>':''}
  </section>`
 }
+

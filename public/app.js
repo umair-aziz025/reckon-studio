@@ -24,30 +24,53 @@ if($('.hero h1')&&'IntersectionObserver' in window){
 all('nav a').find(a=>a.pathname===(location.pathname.replace(/\/$/,'')||'/'))?.setAttribute('aria-current','page')
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
 if($('#scene')){
- const data=[['brick-crescent','Brick Crescent'],['hillside-lounge','Hillside Lounge'],['olive-court','Olive Court']]
- let at=0,touch
- function change(dir){
-  at=(at+dir+data.length)%data.length
-  all('#scene img').forEach((el,i)=>el.classList.toggle('current',i===at))
-  $('#number').textContent='0'+(at+1)+' / 03'
-  $('#caption').textContent=data[at][1]+'  /  AI concept'
-  $('#caption').href='/projects/'+data[at][0]
-  $('.position').style.setProperty('--slide',(at*100)+'%')
+ const slides=all('#scene img'),hero=$('.hero'),play=$('.hero-play')
+ let at=0,touch,timer,paused=calm.matches,hover=false,focused=false,inView=true
+ const pad=n=>String(n).padStart(2,'0')
+ function schedule(){
+  clearTimeout(timer)
+  if(!paused&&!hover&&!focused&&inView&&!document.hidden&&slides.length>1)timer=setTimeout(()=>change(1),7200)
  }
- all('.controls button').forEach((el,i)=>el.onclick=()=>change(i?1:-1))
- $('.hero').addEventListener('touchstart',e=>touch=e.touches[0],{passive:true})
- $('.hero').addEventListener('touchend',e=>{
+ function updatePlay(){
+  play.setAttribute('aria-pressed',String(paused))
+  play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')
+  play.firstElementChild.textContent=paused?'▶':'Ⅱ'
+ }
+ function change(dir){
+  at=(at+dir+slides.length)%slides.length
+  slides.forEach((el,i)=>{
+   el.classList.toggle('current',i===at)
+   el.setAttribute('aria-hidden',String(i!==at))
+  })
+  $('#number').textContent=pad(at+1)+' / '+pad(slides.length)
+  $('#caption').textContent=slides[at].dataset.title
+  $('#caption').href=slides[at].dataset.href
+  $('.position').style.setProperty('--slide',(at*100)+'%')
+  schedule()
+ }
+ all('.controls [data-slide]').forEach(el=>el.onclick=()=>change(Number(el.dataset.slide)))
+ play.onclick=()=>{paused=!paused;updatePlay();schedule()}
+ hero.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}})
+ hero.addEventListener('pointerleave',()=>{hover=false;schedule()})
+ hero.addEventListener('focusin',()=>{focused=true;schedule()})
+ hero.addEventListener('focusout',e=>{focused=hero.contains(e.relatedTarget);schedule()})
+ document.addEventListener('visibilitychange',schedule)
+ calm.addEventListener?.('change',()=>{paused=calm.matches;updatePlay();schedule()})
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule()},{threshold:.15}).observe(hero)
+ hero.addEventListener('touchstart',e=>touch=e.touches[0],{passive:true})
+ hero.addEventListener('touchend',e=>{
   if(!touch)return
   const dx=e.changedTouches[0].clientX-touch.clientX
   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.clientY))change(dx<0?1:-1)
   touch=null
  })
+ updatePlay();schedule()
 }
 if($('.detail')){
  const details=[
-  ['Lighting','Pleated pendant','pendant','A fine paper shade softens the bulb’s glare. Its broad oval echoes the curve of the sofa and casts a warm pool of light over the seating area.'],
-  ['Materials','Fluted walnut','walnut','Narrow strips of walnut frame the canvas. As the sun moves across the wall, each ridge catches the light and casts a thin shadow beside it.'],
-  ['Furniture','Curved bouclé sofa','boucle','A low, rounded back keeps the view of the terrace open. Textured ivory bouclé and tobacco cushions pick up the colours of the stone and timber.']
+  ['Lighting','Layered lighting','kitchen-entrance','A geometric linear pendant sits above the island, with recessed ceiling lights and daylight from the window. The lighting layers help define the work and dining areas.'],
+  ['Cabinetry','Clean cabinet fronts','kitchen-storage','The pale, handleless-style cabinet fronts contrast with the dark worktop. The timber-toned door adds a warm note to the restrained palette.'],
+  ['Island','Central island','kitchen-worktop','The curved white island surface creates a place to gather beside the kitchen worktop. Its dark base and rounded seating contrast with the linear cabinetry.']
  ]
  const popup=$('.detail')
  let index=0
@@ -116,21 +139,25 @@ if('IntersectionObserver' in window){
 }else $('.cta')?.classList.add('visible')
 if($('.gallery')){
   let current=0
-  const items=all('.gallery img')
+  const items=all('.gallery img'),dialog=$('dialog'),large=dialog.querySelector('img'),count=dialog.querySelector('.gallery-count')
   function show(i){
     current=(i+items.length)%items.length
-    $('dialog img').src=items[current].src
-    $('dialog').showModal()
+    large.src=items[current].src
+    large.alt=items[current].alt
+    if(count)count.textContent=(current+1)+' / '+items.length
+    if(!dialog.open)dialog.showModal()
+    else if(!calm.matches)large.animate([{opacity:.3},{opacity:1}],{duration:280,easing:'ease-out'})
   }
   all('.gallery button').forEach((el,i)=>el.onclick=()=>show(i))
-  all('dialog button').forEach((b,i)=>{
+  dialog.querySelectorAll('button').forEach((b,i)=>{
     b.hidden=i>0&&items.length<2
-    b.onclick=()=>i?show(current+(i===1?-1:1)):$('dialog').close()
+    b.onclick=()=>i?show(current+(i===1?-1:1)):dialog.close()
   })
-  $('dialog').onkeydown=e=>{
-    if(e.key==='ArrowRight')show(current+1)
-    if(e.key==='ArrowLeft')show(current-1)
+  dialog.onkeydown=e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();show(current+1)}
+    if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}
   }
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
 }
 if($('#inquiry'))$('#inquiry').onsubmit=async e=>{
   e.preventDefault()
@@ -293,3 +320,4 @@ if('IntersectionObserver' in window&&!calm.matches){
  }),{threshold:0,rootMargin:'-65px 0px 0px 0px'})
  all('[data-case-reveal]').forEach(el=>{el.classList.add('case-motion');caseReveal.observe(el)})
 }
+

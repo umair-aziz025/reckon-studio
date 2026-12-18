@@ -28,7 +28,7 @@ const modes=[
 export function collection(projects,path,esc){
  const categories=[...new Set(projects.map(d=>d.category))]
  const statuses=[...new Set(projects.map(d=>d.status))]
- const featured=projects.find(d=>d.image==='court')||projects[0]
+ const featured=projects.find(d=>d.image==='grand-arch-villa-angle')||projects[0]
  return `<section class="portfolio-index">
   <div class="portfolio-lead">
     ${featured?`<img src="/images/${encodeURIComponent(featured.image)}.webp" fetchpriority="high" alt="${esc(featured.title)}">`:''}
@@ -42,7 +42,7 @@ export function collection(projects,path,esc){
     </div>
     <div class="index-summary"><small aria-live="polite" id="total">${projects.length} projects</small>
 ${statuses.length>1?`<select id="status" aria-label="Project status"><option value="">All statuses</option>${statuses.map(s=>'<option>'+esc(s)+'</option>').join('')}</select>`:''}
-    ${projects.some(d=>d.concept)?'<p>AI concepts illustrate design ideas and are not built commissions.</p>':''}</div>
+    ${projects.some(d=>d.concept)?'<p>AI concepts illustrate design ideas and are not built commissions.</p>':'<p>Reckon project visualizations. Images show the designs; construction status is not represented.</p>'}</div>
     <div class="works">${projects.map((d,i)=>`<a class="work" data-category="${esc(d.category)}" data-status="${esc(d.status)}" href="${path('projects',d)}">
       <div class="work-image"><img src="/images/${encodeURIComponent(d.image)}.webp" alt="" ${i>1?'loading="lazy"':''}><span>View project</span></div>
       <div class="work-copy"><small>${esc(d.category)}</small><h2>${esc(d.title)}</h2></div>
@@ -52,3 +52,4 @@ ${statuses.length>1?`<select id="status" aria-label="Project status"><option val
   </div>
  </section>`
 }
+

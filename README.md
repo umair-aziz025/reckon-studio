@@ -22,7 +22,7 @@ Open http://localhost:3000 using that exact hostname. For Windows PowerShell use
 - src/practice.js contains the About page introduction and grouped Services index. Edit the service groups there when changing the catalogue.
 - src/features.js renders the hero, interior detail viewer, service panels and consultation drawing. src/editorial.js holds the journal, studio principles and footer. src/identity.js supplies the monogram, favicon, project index and team profiles.
 - public/fonts includes local typefaces and their SIL Open Font Licenses. Keep public/touch-icon.png in sync when editing the vector mark.
-- public/images contains original AI concept illustrations optimised as WebP. No third-party theme or paid typefaces are used.
+- public/images contains 20 owner-supplied Reckon project renders optimised as WebP, plus supporting illustrative process imagery. Portfolio names are descriptive pending official names; dates, addresses, areas and construction completion are not asserted. No third-party theme or paid typefaces are used.
 
 ## Static design review
 
@@ -58,3 +58,4 @@ To restore, stop the process, retain the existing directory, extract the snapsho
 ### Before public launch
 
 Approve staff bios and add actual portraits. Replace or retain clearly labelled concepts separately from verified work. Confirm credits, permissions, locations, reviews and social video links. Check mobile and desktop layouts and test external integrations. Keep domain, DNS, TLS, hosting, sender, Google accounts and backup ownership with Reckon. Share credentials by password manager. Hosting, renewal fees, support dates and maintenance costs require company agreement. No live infrastructure or paid plans are provisioned by this repository.
+

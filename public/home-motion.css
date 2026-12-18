@@ -99,3 +99,29 @@
 
 /* Neutralize legacy .duo img:last-child absolute positioning inside new wrappers. */
 .home-about .about-primary img,.home-about .about-detail img{position:static;inset:auto;border:0;width:100%;height:auto;max-height:none}
+
+
+/* Project imagery: slow crossfades, clear image controls and natural gallery proportions. */
+#scene img{filter:none;object-position:50% 50%;transition:opacity 1.15s cubic-bezier(.2,.65,.3,1)}
+#scene img.current{animation:drift 12s ease-out both}
+.position:before{width:25%}
+.controls .hero-play{font-size:16px}
+#caption{line-height:1.35;text-wrap:balance}
+.featurePhoto img{aspect-ratio:16/9;object-position:center}
+.featurePhoto [data-piece="0"]{--x:53%;--y:12%}
+.featurePhoto [data-piece="1"]{--x:27%;--y:40%}
+.featurePhoto [data-piece="2"]{--x:60%;--y:73%}
+.home-work-media img{filter:none}
+.case-gallery button:first-child img,.case-gallery button img{aspect-ratio:auto;height:auto;max-height:78vh;object-fit:contain;object-position:center;background:#292b2d;transition:transform .85s cubic-bezier(.2,.68,.2,1)}
+.case-gallery button{align-self:start}
+.case-lightbox .gallery-count{font-size:13px;letter-spacing:.13em;margin:5px 0 15px}
+@media(max-width:740px){
+ #scene img{object-position:50% center}
+ .controls{flex-wrap:wrap;row-gap:8px}
+ .controls .hero-play{width:34px;height:34px}
+ #caption{font-size:10px;margin-right:0;max-width:38vw}
+ .case-gallery button:first-child img,.case-gallery button img{max-height:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #scene img,#scene img.current,.case-gallery img{animation:none!important;transition:none!important;transform:none!important}
+}
