@@ -26,7 +26,7 @@ export function serviceIndex(services,path,esc){
  return `<section class="practice">
  <div class="practice-intro">
   <div><small class="label">Services</small><h1>Our <i>Expertise.</i></h1></div>
-  <p>Start with a single room or plan an entire building. Our Mirpur studio brings interiors, architecture and site work together.</p>
+  <p>Planning a house, commercial building or renovation in Mirpur, AJK? Our studio coordinates architectural design, interiors, structural engineering and construction from early plans to site work.</p>
  </div>
  <div class="scope">
  <div class="scope-photo">${groups.map((d,i)=>`<figure class="${i?'':'shown'}" aria-hidden="${!!i}">

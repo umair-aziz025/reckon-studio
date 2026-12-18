@@ -12,9 +12,9 @@ small,.logo small,b{display:block;text-transform:uppercase;font:600 10px/1.5 Ari
 nav{gap:2.1vw}
 nav,a.btn,.actions,footer{font-size:14px}
 nav a:hover,.actions>a:last-child:hover,footer a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:7px}
-.btn{display:inline-flex;gap:22px;padding:15px 24px;background:var(--teal);color:white;border-radius:40px;transition:.3s}
+.btn{display:inline-flex;gap:22px;padding:15px 24px;background:#ddc6a9;color:#202124;border-radius:40px;transition:.3s}
 .btn span{font-size:18px;line-height:1}
-.btn:hover,.controls button:hover{background:#94392f;color:white}
+.btn:hover{background:#c7aa85;color:#202124}.controls button:hover{background:#94392f;color:white}
 #menu{display:none}
 .hero{height:calc(97svh - 90px);min-height:628px;position:relative;color:white;display:flex;align-items:center;padding:0 var(--pad) 3vh;isolation:isolate;background:#34281e}
 .hero>img,.hero:after{position:absolute;inset:0;height:100%;z-index:-2}
@@ -28,8 +28,8 @@ h3 span{float:right;font:20px Arial}
 i{font-weight:400}
 .hero p{font-size:clamp(16px,1.28vw,22px);max-width:28em;text-wrap:pretty}
 .actions{gap:32px;margin-top:32px}
-.hero .btn,.dark .btn{background:var(--paper);color:var(--ink)}
-.hero .btn:hover,.dark .btn:hover{background:#ddc6aa}
+.hero .btn,.dark .btn{background:#ddc6a9;color:#202124}
+.hero .btn:hover,.dark .btn:hover{background:#c7aa85}
 .controls{position:absolute;bottom:36px;left:var(--pad);right:var(--pad);gap:10px}
 .controls button,dialog button{width:46px;height:46px;border:1px solid #ffffff99;border-radius:50%;font-size:22px}
 #number{margin-left:15px}

@@ -7,7 +7,7 @@ export const base=process.env.ORIGIN||'http://localhost:3000'
 export const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const path=(k,d)=>'/'+k+'/'+slug(d.title)
-const nav={'/':'Home','/about':'About Us','/services':'Services','/projects':'Projects','/team':'Our Team','/insights':'Insights','/contact':'Contact Us'}
+const nav={'/':'Home','/services':'Services','/projects':'Projects','/team':'Our Team','/insights':'Insights','/contact':'Contact Us','/about':'About Us'}
 export const routes=db=>[...Object.keys(nav),'/consultation','/privacy','/terms',...['services','projects','insights'].flatMap(k=>db[k].map(d=>path(k,d)))]
 const url=id=>'/images/'+encodeURIComponent(id)+'.webp'
 const img=(id,title)=>id?`<img loading="lazy" src="${url(id)}" alt="${esc(title)}">`:''
@@ -54,7 +54,7 @@ if(src)return `<iframe loading="lazy" allowfullscreen title="Studio video" src="
 return ''
 }
 export function page(db,p){
-let heading=nav[p],desc='Reckon Architecture & Construction offers architectural design, interior design, engineering, construction and site supervision services in Mirpur, Azad Jammu & Kashmir.',photo='court',html=''
+let dSEO=null;let heading=nav[p],desc='Reckon Architecture & Construction offers architectural design, interior design, engineering, construction and site supervision services in Mirpur, Azad Jammu & Kashmir.',photo='court',html=''
 const {projects,services,team,reviews,insights}=db
 const about=`<section class="split about home-about" aria-labelledby="home-about-title"><div class="duo about-imagery"><div class="about-primary" data-home-reveal data-motion="image">${img('room','Sunlight across a walnut and linen sitting room')}</div><div class="about-detail" data-home-reveal data-motion="image" data-motion-delay="2">${img('finishes','A palette of walnut and stone')}</div><span class="about-image-index" aria-hidden="true">01 / THE ART OF LIVING</span></div><div class="about-story">${label('About Reckon')}<h2 id="home-about-title"><span class="about-title-line" data-home-reveal>Designed around</span> <i class="about-title-line" data-home-reveal data-motion-delay="1">your day.</i></h2><p data-home-reveal data-motion-delay="2">At Reckon Architecture & Construction, our architects, interior designers and engineers work together in Mirpur. We plan a room around the people who use it, from where morning light falls to how the joinery meets the floor.</p><div class="about-story-action" data-home-reveal data-motion-delay="3">${button('/about','Discover Our Story')}<span aria-hidden="true" class="about-story-mark">R / 01</span></div></div></section>`
 if(p==='/'){
@@ -81,7 +81,7 @@ const k=p.split('/')[1]
 if(!['services','projects','insights'].includes(k))return
 const d=db[k].find(d=>path(k,d)===p)
 if(!d)return
-heading=d.title;desc=d.text.slice(0,160);photo=d.image
+dSEO=d;heading=d.title;desc=d.text.slice(0,160);photo=d.image
 if(k==='projects'){
 const nextProject=projects[(projects.indexOf(d)+1)%projects.length]
 const photos=[...new Set([d.image,...(d.gallery||[])].filter(Boolean))]
@@ -93,7 +93,16 @@ html=`<section class="insight-article" aria-labelledby="article-title"><div clas
 }else html=`<section class="single"><a class="textlink" href="/${k}">← All ${k}</a>${title(d.title,d.category||'Service')}<div class="split"><div>${copy(d.text)}${d.concept?'<strong>'+concept+' · No Reckon commission</strong>':''}${['status','location','area','credit','scope','style','materials'].map(n=>d[n]?'<p><b>'+n.toUpperCase()+'</b>　'+esc(d[n])+'</p>':'').join('')}${book}</div><div class="gallery">${[d.image,...(d.gallery||[])].map(id=>'<button aria-label="Enlarge image">'+img(id,d.title)+'</button>').join('')}</div></div>${video(d.video)}<a class="next" href="${path(k,db[k][(db[k].indexOf(d)+1)%db[k].length])}"><small>Next ${k==='insights'?'article':k==='projects'?'project':'service'}</small>${esc(db[k][(db[k].indexOf(d)+1)%db[k].length].title)}</a></section><dialog><button aria-label="Close">×</button><img alt="Enlarged view"><button aria-label="Previous">←</button><button aria-label="Next">→</button></dialog>`
 }
 if(p!=='/'&&desc.startsWith('Reckon Architecture'))desc=heading+' — Reckon Architecture & Construction in Mirpur, AJK. '+desc
-const full=esc(heading+(p==='/'?'':' | Reckon Mirpur'))
+// Route-specific SEO metadata. Visible headings and page structure remain unchanged.
+const primaryMeta={"/":["Architects & Construction Company in Mirpur AJK | Reckon","Reckon Architecture & Construction in Mirpur, AJK offers house plans, architectural design, interiors, structural engineering, construction and site supervision."],"/services":["Architecture, Interior Design & Construction Services | Reckon","Explore Reckon's architectural design, interior design, structural engineering, construction, 3D visualization and site supervision services in Mirpur, AJK."],"/about":["About Reckon | Architecture & Construction Studio in Mirpur","Meet Reckon's Mirpur-based architecture, interior design and construction studio. Learn how our team approaches planning, materials, engineering and on-site work."],"/projects":["Architecture & Interior Design Concepts | Reckon Mirpur","Browse Reckon's architecture, interior and elevation design concepts for homes and commercial spaces. AI-generated concepts are labelled as illustrative."],"/team":["Meet Our Architects, Designers & Engineers | Reckon","Meet the Reckon team in Mirpur, AJK, including architects, interior designers, structural engineers and site professionals."],"/insights":["Architecture & Interior Design Insights | Reckon","Explore Reckon's practical architecture and interior design articles on space planning, finishes, lighting and building details."],"/contact":["Contact Reckon Architects & Construction in Mirpur AJK","Contact Reckon Architecture & Construction in Mirpur, AJK to discuss architectural design, interiors, structural engineering or construction requirements."],"/consultation":["Book an Architecture & Construction Consultation | Reckon","Request a consultation with Reckon's Mirpur team about house design, interiors, structural engineering, construction planning or site supervision."]}
+const serviceTitles={"Architectural Design":"Architectural Design in Mirpur AJK","Residential Architecture":"House & Residential Architecture in Mirpur AJK","Commercial Architecture":"Commercial Building Design in Mirpur AJK","Religious Architecture":"Mosque & Religious Architecture in Mirpur AJK","Interior Design":"Interior Design Services in Mirpur AJK","Exterior & Elevation Design":"House Elevation & Exterior Design in Mirpur AJK","Structural Design & Engineering":"Structural Engineering & Design in Mirpur AJK","3D Architectural Visualization":"3D Architectural Visualization in Mirpur AJK","Construction Services":"Construction Services in Mirpur AJK","Site Supervision":"Construction Site Supervision in Mirpur AJK","Project Management":"Construction Project Management in Mirpur AJK","Renovation & Remodeling":"Home & Commercial Renovation in Mirpur AJK","Turnkey Solutions":"Turnkey Design & Construction in Mirpur AJK"}
+if(primaryMeta[p]){heading=primaryMeta[p][0];desc=primaryMeta[p][1]}
+else if(p.startsWith('/services/')&&dSEO){
+ heading=(serviceTitles[dSEO.title]||dSEO.title)+' | Reckon'
+ const shortDescription=dSEO.text.replace(/\s+/g,' ').trim().slice(0,114).replace(/\s+\S*$/,'').replace(/[.,;:]+$/,'')
+ desc=shortDescription+'. Reckon Architecture & Construction, Mirpur AJK.'
+}
+const full=esc(heading+(p==='/'||primaryMeta[p]||p.startsWith('/services/')?'':' | Reckon Mirpur'))
 return `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${full}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base+p}"><meta property="og:title" content="${full}"><meta property="og:image" content="${base+url(photo)}"><meta property="og:description" content="${esc(desc)}">
 ${process.env.SEARCH_VERIFICATION?'<meta name="google-site-verification" content="'+esc(process.env.SEARCH_VERIFICATION)+'">':''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'Reckon Architecture & Construction',address,telephone:[...contacts.values()],email:mail,url:base})}</script>

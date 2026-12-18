@@ -7,7 +7,7 @@ export const hero=`<div class="hero" aria-label="Featured concepts">
 </div>
 <div class="heroText"><small class="label">Architecture / Interiors / Construction</small>
 <h1><span class="first"><span>Designing</span> <i>Spaces.</i></span> <span class="second"><i>Building</i> ${signature}</span></h1>
-<p>Thoughtful architecture, refined interiors and professional construction solutions designed around your vision.</p>
+<p>From house design and interiors to structural engineering and construction, our Mirpur, AJK studio shapes spaces around your vision.</p>
 <div class="actions"><a class="btn" href="#work">Explore Our Projects</a><a href="/consultation">Book a Consultation</a></div></div>
 <div class="controls">
 <button aria-label="Previous image">←</button><button aria-label="Next image">→</button>
