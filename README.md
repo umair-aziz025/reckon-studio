@@ -22,7 +22,7 @@ Open http://localhost:3000 using that exact hostname. For Windows PowerShell use
 - src/practice.js contains the About page introduction and grouped Services index. Edit the service groups there when changing the catalogue.
 - src/features.js renders the hero, interior detail viewer, service panels and consultation drawing. src/editorial.js holds the journal, studio principles and footer. src/identity.js supplies the monogram, favicon, project index and team profiles.
 - public/fonts includes local typefaces and their SIL Open Font Licenses. Keep public/touch-icon.png in sync when editing the vector mark.
-- public/images contains 20 owner-supplied Reckon project renders optimised as WebP, plus supporting illustrative process imagery. Portfolio titles use the owner-supplied project folder names where confirmed; dates, addresses, areas and construction completion are not asserted. No third-party theme or paid typefaces are used.
+- public/images contains 20 owner-supplied Reckon project renders optimised as WebP, plus supporting illustrative process imagery. Portfolio names are descriptive pending official names; dates, addresses, areas and construction completion are not asserted. No third-party theme or paid typefaces are used.
 
 ## Static design review
 
@@ -32,7 +32,7 @@ Run `node export.mjs` to generate a local preview of the seed content in `dist/`
 
 Visit /admin in a private window over HTTPS. The username is **studio**. Use the secret set by the hosting administrator. Close the private window when finished to clear browser authentication. Use one editor at a time. Publishing replaces all collections with the open draft.
 
-1. Select projects, services, insights, team or reviews. Expand an entry or choose New entry. All require a distinct name/title and description. Existing projects can preserve their URLs with the optional slug field; renaming other entries changes their page URLs.
+1. Select projects, services, insights, team or reviews. Expand an entry or choose New entry. All require a distinct name/title and description. Renaming changes page URLs.
 2. For a project, enter category, location, area if known, style, materials and scope. Set credit to Designed by Reckon, Constructed by Reckon or Designed and constructed by Reckon as appropriate. Choose Proposed, Under construction or Completed. Keep illustrative concepts flagged. Filters use the values on existing entries.
 3. Upload a JPEG, PNG or WebP up to 5 MB as cover. Add gallery images one at a time in viewing order, including paired before/after views where appropriate. Uploads are public immediately. Publish to attach them. Use a public Instagram reel/post, Facebook video or TikTok video permalink in the video field. Platform restrictions may prevent embedding.
 4. For team profiles use the name as title and role as designation. Set alt text to match each image. The contacts map in src/views.js ties phone numbers to names on the contact and consultation pages and in the footer. Team profiles omit phone numbers. Update the map when renaming a contact. The home service highlights also use collection order.

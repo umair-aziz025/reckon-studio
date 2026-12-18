@@ -40,7 +40,7 @@ test('Reckon pages, content editor and form handling',async t=>{
       assert.equal(heroLinks.length,4)
       assert.ok(heroLinks.every(link=>paths.includes(link)))
       assert.doesNotMatch(html,/Hillside Lounge|Brick Crescent|AI concept/)
-      assert.match(html,/View Kitchen 3D/)
+      assert.match(html,/View White Kitchen/)
     }
     if(p==='/projects'){
       assert.match(html,/data-mode="list"/)
@@ -67,7 +67,7 @@ test('Reckon pages, content editor and form handling',async t=>{
       assert.match(html,/class="cta"/)
     }
     if(p.startsWith('/projects/')){
-      const d=db.projects.find(d=>p.endsWith('/'+(d.slug||d.title).toLowerCase().replace(/[^a-z0-9]+/g,'-')))
+      const d=db.projects.find(d=>p.endsWith('/'+d.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')))
       assert.ok(d)
       assert.equal([...html.matchAll(/aria-label="Enlarge image \d+"/g)].length,1+d.gallery.length)
       assert.match(html,/Design visualization/)

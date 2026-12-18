@@ -23,14 +23,14 @@ export const interiors=`<section class="interiors"><div>
 <p>Explore a Reckon kitchen design. Select a detail to see how lighting, cabinetry and the central island shape the space.</p>
 <div class="choices">${['Lighting','Cabinetry','Island'].map((title,i)=>`<button aria-haspopup="dialog" data-piece="${i}"><img loading="lazy" alt="" src="/images/${['kitchen-entrance','kitchen-storage','kitchen-worktop'][i]}.webp">${title}</button>`).join('')}</div>
 <a class="textlink" href="/services/interior-design">Explore interior design</a></div>
-<div class="featurePhoto"><img loading="lazy" src="/images/kitchen-island.webp" alt="Reckon Kitchen 3D with integrated ceiling lighting and central island">
+<div class="featurePhoto"><img loading="lazy" src="/images/kitchen-island.webp" alt="Reckon White Kitchen with integrated ceiling lighting and central island">
 ${['Linear ceiling lighting','Full-height cabinetry','Sculptural island'].map((name,i)=>`<button aria-haspopup="dialog" data-piece="${i}" aria-label="${name}"></button>`).join('')}
-<small>Kitchen 3D · Reckon project</small></div>
+<small>White Kitchen · Reckon project</small></div>
 <dialog class="detail" aria-labelledby="roomTitle">
 <button class="dismiss" aria-label="Close detail" autofocus>×</button>
 <div class="detail-image"><img alt=""></div>
 <div class="detail-body" aria-live="polite"><small></small><h3 id="roomTitle"></h3><p></p></div>
-<div class="pager"><button aria-label="Previous detail">←</button><a href="/projects/white-kitchen">View Kitchen 3D</a><button aria-label="Next detail">→</button></div>
+<div class="pager"><button aria-label="Previous detail">←</button><a href="/projects/white-kitchen">View White Kitchen</a><button aria-label="Next detail">→</button></div>
 </dialog></section>`
 
 export function expertise(services,link,escape){
