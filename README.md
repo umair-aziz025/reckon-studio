@@ -1,61 +1,276 @@
-# Reckon Architecture & Construction
+# 🏛️ Reckon — Architecture & Construction
 
-A server-rendered portfolio and enquiry site for the Mirpur studio. Built with Node.js 24.2+ and browser standards. No package installation, build, external theme, database service or GitHub Actions required.
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" />
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&amp;logo=css3&amp;logoColor=white" />
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" />
+  <img alt="Node.js 24.2+" src="https://img.shields.io/badge/Node.js-24.2%2B-339933?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" />
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" />
+  <img alt="Resend" src="https://img.shields.io/badge/Resend-000000?style=for-the-badge&amp;logo=resend&amp;logoColor=white" />
+  <img alt="Zero runtime npm dependencies" src="https://img.shields.io/badge/npm_dependencies-0-073B4C?style=for-the-badge" />
+</p>
 
-## Local preview
+**A premium architectural portfolio and project enquiry platform for Reckon Architecture & Construction, based in Mirpur, Azad Jammu & Kashmir, Pakistan.**
 
-Run from the repository root.
+Designed to showcase residential architecture, interior design, engineering and construction services through real project visualizations, expressive typography and interactive editorial layouts.
 
-```sh
+**Designing Spaces. Building Excellence.**
+
+[🌐 Visit the website](https://www.reckonak.com/) · [Explore projects](https://www.reckonak.com/projects) · [Book a consultation](https://www.reckonak.com/consultation)
+
+## 📸 Selected Project Visualizations
+
+These are portfolio renders supplied by Reckon, not website screenshots or claims of completed construction.
+
+| Residential architecture | Interior design |
+| --- | --- |
+| ![Grand Arch Villa exterior](public/images/grand-arch-villa-angle.webp) | ![White Kitchen interior](public/images/kitchen-island.webp) |
+| **Grand Arch Villa** | **White Kitchen** |
+| ![Classical Estate exterior](public/images/classical-estate-front.webp) | ![Courtyard Mosque exterior](public/images/courtyard-mosque-approach.webp) |
+| **Classical Estate** | **Courtyard Mosque** |
+
+## ✨ Features
+
+- 🎞️ **Cinematic hero carousel:** four featured project slides, automatic five-second transitions, synchronized headings and manual navigation.
+- 🏘️ **Selected Works:** curated homepage portfolio, category filters, dedicated project case studies and large image galleries.
+- 🛋️ **Interactive interior design:** explore lighting, cabinetry and island details through image hotspots and a dedicated detail dialog.
+- 🏗️ **Service catalogue:** architecture, interior design, 3D visualization, structural engineering, construction and site supervision.
+- 📐 **Why Reckon:** six interactive studio principles with paired, illustrative process imagery.
+- 📖 **Architecture journal:** insight articles with editorial layouts and related story navigation.
+- 👥 **Studio and team:** company profile, professional team introductions and direct contact channels.
+- 📩 **Project enquiries and consultations:** validated forms, optional reference-file attachments and Resend email delivery with client reply-to addresses.
+- 📱 **Responsive and accessible interface:** mobile navigation, keyboard-accessible dialogs, subtle scroll reveals and reduced-motion support.
+- 🔎 **SEO foundations:** page-specific titles, descriptions, canonical links, Open Graph metadata, sitemap and robots.txt.
+- 📝 **Custom content editor:** authenticated management of projects, services, insights, team profiles, reviews and media when running the persistent Node.js server.
+- 🖼️ **Optimized assets:** WebP imagery and locally hosted fonts, with no external UI framework or template dependency.
+
+## 🧰 Technology Stack
+
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| Frontend | HTML5, CSS3, vanilla JavaScript | Responsive layouts and browser interactions |
+| Rendering | JavaScript HTML templates | Shared layouts, page generation and server rendering |
+| Runtime | Node.js 24.2+ (ES modules) | HTTP server, file handling and static generation |
+| Motion | CSS transitions, browser animation APIs, Intersection Observer | Carousels, reveal effects and interactive sections |
+| Content | JSON and filesystem | Project and editorial collections |
+| Production API | Vercel Functions | Contact and consultation submissions |
+| Email | Resend REST API | Branded notifications to the studio |
+| Hosting | Vercel | Static delivery and enquiry endpoint |
+| Domain / DNS | GoDaddy | Custom domain configuration |
+| Analytics | Google Analytics (optional, opt-in) | Visitor measurement |
+| Testing | Node.js built-in test runner | HTTP and functional checks |
+| Version control | Git and GitHub | Source management |
+
+**No React, Next.js, Tailwind CSS, external database or npm runtime dependencies.**
+
+## 🏗️ Architecture Overview
+
+```mermaid
+flowchart TD
+    A[JSON content and studio data] --> B[Shared HTML templates]
+    B --> C[Static export - export.mjs]
+    C --> D[Vercel static hosting]
+    P[CSS, JavaScript, fonts and WebP] --> C
+    D --> E[Website visitor]
+    E --> F[Projects, services and insights]
+    E --> G[Enquiry or consultation form]
+    G --> H[Vercel API - /api/inquiry]
+    H --> I[Validation and attachment checks]
+    I --> J[Resend email API]
+    J --> K[Reckon studio inbox]
+    B --> L[Persistent Node.js server]
+    L --> M[Authenticated studio editor]
+    M --> N[Persistent content and media storage]
+    N --> L
+```
+
+The live Vercel configuration generates static HTML at build time and uses a serverless function for enquiries. The standalone Node.js server also supports server-rendered pages and persistent editing.
+
+## 🔁 Enquiry Workflow
+
+```mermaid
+flowchart LR
+    A[Visitor opens form] --> B[Enter project details]
+    B --> C[Optional PDF or image]
+    C --> D[Submit request]
+    D --> E{Valid request?}
+    E -->|No| F[Show validation message]
+    E -->|Yes| G[Send using Resend]
+    G --> H{Delivered by API?}
+    H -->|No| I[Show retry or WhatsApp option]
+    H -->|Yes| J[Show confirmation]
+    H -->|Yes| K[Studio receives notification]
+    K --> L[Reply to client]
+```
+
+Consultation submissions are requests for a preferred appointment, not automatically confirmed bookings.
+
+## 📂 Project Structure
+
+```text
+.
+├── api/
+│   └── inquiry.js          # Vercel serverless email endpoint
+├── public/
+│   ├── images/             # Project renders and illustrative imagery
+│   ├── fonts/              # Local fonts and their licenses
+│   ├── app.js              # Client-side interactions
+│   ├── editor.js           # Standalone admin editor
+│   ├── style.css
+│   ├── design.css
+│   ├── editorial.css
+│   ├── identity.css
+│   └── home-motion.css     # Homepage animation and layout
+├── src/
+│   ├── views.js            # Page templates and routes
+│   ├── features.js         # Hero, interior viewer and services
+│   ├── editorial.js        # Journal, studio principles and footer
+│   ├── practice.js         # About and services content
+│   ├── identity.js         # Brand mark, team and project index
+│   ├── studio.json         # Studio process and principles
+│   └── admin.html          # Authenticated editor interface
+├── content.json            # Seed content collections
+├── server.js               # Persistent Node.js HTTP server
+├── export.mjs              # Static HTML and SEO file generation
+├── site.test.js            # Site tests
+├── .env.example            # Local environment template
+├── package.json
+└── vercel.json
+```
+
+## ⚡ Quick Start
+
+### Prerequisites
+
+- Node.js **24.2 or newer**
+- Git
+
+Clone either synchronized repository:
+
+```bash
+git clone https://github.com/umair-aziz025/reckon.pk.git
+cd reckon.pk
+```
+
+Or use the [Reckon mirror](https://github.com/thezain9/reckonak.com).
+
+### Run locally
+
+```bash
 cp .env.example .env
 node --env-file=.env server.js
 ```
 
-Open http://localhost:3000 using that exact hostname. For Windows PowerShell use `Copy-Item .env.example .env`. Set ADMIN_PASSWORD to a unique random password of at least 20 characters before starting to enable /admin. Without configuration the public pages work and email submissions report unavailability. Run `npm test` for isolated HTTP checks without sending mail.
+On Windows PowerShell use `Copy-Item .env.example .env` instead of `cp`.
 
-## Source map
+Open **http://localhost:3000** using that exact hostname. Alternatively, run `npm start` if environment variables are already set. No dependency installation is needed.
 
-- server.js handles routing, authenticated editing, media, email, rate limits, sitemap and robots.
-- src/views.js renders public pages. src/studio.json contains values, process steps and reasons to choose Reckon.
-- content.json seeds the initial collections. After the first save, DATA_DIR/content.json takes precedence. Images uploaded by editors live alongside it. Never put this directory in Git.
-- src/admin.html and public/editor.js provide the studio editor. public/app.js controls the mobile menu, gallery, filters, enquiry and optional analytics. Responsive styles are in public/style.css, public/design.css, public/editorial.css and public/identity.css.
-- src/practice.js contains the About page introduction and grouped Services index. Edit the service groups there when changing the catalogue.
-- src/features.js renders the hero, interior detail viewer, service panels and consultation drawing. src/editorial.js holds the journal, studio principles and footer. src/identity.js supplies the monogram, favicon, project index and team profiles.
-- public/fonts includes local typefaces and their SIL Open Font Licenses. Keep public/touch-icon.png in sync when editing the vector mark.
-- public/images contains 20 owner-supplied Reckon project renders optimised as WebP, plus supporting illustrative process imagery. Portfolio names are descriptive pending official names; dates, addresses, areas and construction completion are not asserted. No third-party theme or paid typefaces are used.
+Public pages work without email credentials; live submissions require email configuration.
 
-## Static design review
+### Build a static preview
 
-Run `node export.mjs` to generate a local preview of the seed content in `dist/`. Serve that directory at the root of a static server. Regenerate from an empty output directory after removing or renaming entries. This preview disables enquiries and omits the editor. Use the Node server for the live site.
-
-## Studio editing guide
-
-Visit /admin in a private window over HTTPS. The username is **studio**. Use the secret set by the hosting administrator. Close the private window when finished to clear browser authentication. Use one editor at a time. Publishing replaces all collections with the open draft.
-
-1. Select projects, services, insights, team or reviews. Expand an entry or choose New entry. All require a distinct name/title and description. Renaming changes page URLs.
-2. For a project, enter category, location, area if known, style, materials and scope. Set credit to Designed by Reckon, Constructed by Reckon or Designed and constructed by Reckon as appropriate. Choose Proposed, Under construction or Completed. Keep illustrative concepts flagged. Filters use the values on existing entries.
-3. Upload a JPEG, PNG or WebP up to 5 MB as cover. Add gallery images one at a time in viewing order, including paired before/after views where appropriate. Uploads are public immediately. Publish to attach them. Use a public Instagram reel/post, Facebook video or TikTok video permalink in the video field. Platform restrictions may prevent embedding.
-4. For team profiles use the name as title and role as designation. Set alt text to match each image. The contacts map in src/views.js ties phone numbers to names on the contact and consultation pages and in the footer. Team profiles omit phone numbers. Update the map when renaming a contact. The home service highlights also use collection order.
-5. For reviews use a consented attribution and the approved quote. The section stays hidden while empty. Select Publish changes and check the public page.
-
-## Hosting and handover
-
-Use a single persistent Node process behind an HTTPS reverse proxy. Set ORIGIN to the exact public origin without a trailing slash. Keep the app port private. Use TRUST_PROXY=1 only if the proxy overwrites X-Real-IP and direct access is blocked. Set a request size limit of 6 MB at the proxy. Rate limits are per process. Use a persistent writable DATA_DIR. Ephemeral functions will lose edits.
-
-Configure RESEND_API_KEY and MAIL_FROM with a verified sender. Both forms send to reckonak11@gmail.com. Test a real submission including an attachment and confirm inbox receipt before launch. Files are forwarded without permanent application storage. File signature checks do not scan for malware. Enable provider attachment scanning. Confirm the office pin, currently a stadium area query.
-
-Set SEARCH_VERIFICATION for the Google verification meta tag and submit /sitemap.xml to Search Console. Set GA_ID to a G- measurement ID to enable optional analytics via footer opt-in. Check privacy and terms with the owner before publishing.
-
-Schedule an encrypted daily volume snapshot or run the following on the host using cron, adjusting paths. Keep backups outside the web root with restricted permissions. Copy to company-owned off-site storage and test restoration.
-
-```sh
-umask 077
-tar -czf "/private/backups/reckon-$(date +%F).tar.gz" -C /srv/reckon data
+```bash
+node export.mjs
 ```
 
-To restore, stop the process, retain the existing directory, extract the snapshot into an empty directory, point DATA_DIR to the restored data folder and restart with the matching Git revision.
+Generated pages and assets are written to `dist/`. Serve that folder at the root of a static HTTP server. Remove stale output before rebuilding after route changes. Static-only previews do not have a working enquiry backend or admin editor.
 
-### Before public launch
+### Run tests
 
-Approve staff bios and add actual portraits. Replace or retain clearly labelled concepts separately from verified work. Confirm credits, permissions, locations, reviews and social video links. Check mobile and desktop layouts and test external integrations. Keep domain, DNS, TLS, hosting, sender, Google accounts and backup ownership with Reckon. Share credentials by password manager. Hosting, renewal fees, support dates and maintenance costs require company agreement. No live infrastructure or paid plans are provisioned by this repository.
+```bash
+npm test
+```
 
+The built-in test suite checks routes, rendered pages, editor behavior and form handling without sending live email.
+
+## 🔐 Environment Variables
+
+Copy `.env.example` for local development. Keep real secrets out of Git.
+
+### Vercel production
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend sending API key (secret) |
+| `MAIL_FROM` | Sender address verified in Resend, optionally with a display name |
+| `MAIL_TO` | Destination inbox; defaults to the studio inbox when omitted |
+| `GA_ID` | Optional Google Analytics measurement ID |
+
+The static exporter sets the canonical origin to `https://www.reckonak.com`. Configure a verified sender domain in Resend separately; the display name does not create a mailbox.
+
+### Standalone Node.js server
+
+| Variable | Default / role |
+| --- | --- |
+| `ORIGIN` | `http://localhost:3000` locally; set to the exact production origin on a persistent host |
+| `PORT` | `3000` |
+| `HOST` | `127.0.0.1` |
+| `DATA_DIR` | `data`; persistent writable content and media directory |
+| `TRUST_PROXY` | `0`; enable only when a trusted proxy overwrites X-Real-IP and blocks direct access |
+| `ADMIN_PASSWORD` | Unique secret of at least 20 characters to enable the editor |
+| `RESEND_API_KEY`, `MAIL_FROM` | Required for live email |
+| `SEARCH_VERIFICATION` | Optional Google verification setting in the environment template |
+| `GA_ID` | Optional analytics setting |
+
+The standalone server currently sends to the configured studio inbox in its source code; `MAIL_TO` is supported by the separate Vercel endpoint.
+
+## 🚀 Deployment
+
+### Vercel (current website configuration)
+
+1. Import the repository into Vercel and select the appropriate Git branch.
+2. Use Node.js compatible with the project's engine requirement.
+3. The included `vercel.json` specifies build command `node export.mjs`, output directory `dist` and clean URLs.
+4. Add the production email environment variables in project settings.
+5. Deploy and connect the custom domain using the DNS records shown in Vercel.
+6. Verify the sender domain in Resend, then test a real enquiry and confirm inbox receipt.
+7. Submit `https://www.reckonak.com/sitemap.xml` to Google Search Console.
+
+Vercel hosts the exported public site and the enquiry function. It **does not** provide the persistent filesystem-backed studio editor; edit seed content in Git and redeploy, or use the standalone hosting option.
+
+### Persistent Node.js hosting
+
+Run a single Node.js process behind an HTTPS reverse proxy with a private app port and persistent writable `DATA_DIR`. Use a proxy body limit around 6 MB. Back up the content and uploads outside the web root, restrict access, and test restores. Rate limits on the standalone server are per process.
+
+## 📝 Content Management
+
+For Vercel, change `content.json` or the relevant template/assets and redeploy.
+
+For a persistent Node.js deployment, open `/admin` over HTTPS in a private browser window. Sign in as `studio` with the hosting administrator's secret.
+
+1. Select projects, services, insights, team or reviews.
+2. Add or update entries with distinct titles and descriptions; changes to titles can change their URLs.
+3. Use accurate credits, status and project details. Keep illustrative concepts explicitly labelled.
+4. Upload JPEG, PNG or WebP images up to 5 MB and arrange galleries in viewing order. Uploads are public immediately.
+5. Publish the draft and verify the public page. Use one editor at a time since publishing replaces the collections.
+
+After the first publish, `DATA_DIR/content.json` overrides the repository's seed content. Never commit live data or private backups. Close the private browser when finished to clear HTTP Basic authentication.
+
+## 🛡️ Security and Privacy
+
+- HTTPS and server-side environment variables for mail credentials.
+- Origin checks, honeypot fields, required-field validation and attachment type/size checks on forms.
+- Branded HTML emails on Vercel with the submitter's address used as reply-to.
+- Vercel endpoint accepts PDF, JPEG and PNG attachments up to 4 MB; standalone handler allows up to 5 MB.
+- Standalone server includes Basic authentication for admin, per-process request rate limits and security headers.
+- Attachments are forwarded to the email provider, not retained as application files. Signature checks are not malware scanning; enable inbox/provider scanning.
+- Optional analytics is controlled through the site's consent interface.
+
+For production handover, confirm office directions, staff bios, permissions, approved reviews, social links, domain ownership, email delivery and privacy/terms. Maintain restricted, encrypted off-site backups for persistent editing deployments.
+
+## 🗺️ Future Improvements
+
+- Add approved team portraits and more verified project case studies.
+- Extend the portfolio with real commercial projects as they become available.
+- Consider a persistent CMS if live editing on Vercel is required.
+- Continue reviewing accessibility, performance, spam controls and search visibility.
+
+## 📄 Content and Licensing
+
+Reckon project renders are supplied by the studio. Generated commercial concept imagery and supporting process illustrations are identified as illustrative, not completed client projects. Do not redistribute assets without the relevant permission. Locally hosted fonts include their SIL Open Font License files in `public/fonts/`. No repository-wide open-source license is specified.
+
+---
+
+**Reckon Architecture & Construction** · Mirpur, Azad Jammu & Kashmir
+
+*We Build Your Future.*
