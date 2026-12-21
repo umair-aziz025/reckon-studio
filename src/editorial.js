@@ -27,7 +27,7 @@ export function footer({logo,links,address,contacts,mail,whatsapp}){
    </div>
   </div>
   <div class="fineprint">
-   <div>© ${new Date().getFullYear()} Reckon Architecture &amp; Construction.<span>Portfolio images are Reckon project visualizations. Some supporting process imagery is illustrative.</span></div>
+   <div>© ${new Date().getFullYear()} Reckon Architecture &amp; Construction.<span>Portfolio images are Reckon project visualizations. Some supporting process imagery is illustrative.</span><span>Website designed &amp; developed by <a href="https://www.webpulsestudio.co.uk/" rel="nofollow">WebPulse Studio</a>.</span></div>
    <div class="policies"><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><button id="analytics" hidden>Analytics preferences</button></div>
    <a class="return" href="#top">Back to top ${icon('up')}</a>
   </div>

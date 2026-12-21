@@ -43,7 +43,6 @@ if($('#scene')){
   $('#caption').textContent=slide.title
   $('#caption').href=slide.href
   $('.position').style.setProperty('--slide',(at*100)+'%')
-  text.querySelector('.label').textContent=slide.label
   heading.querySelector('.first span').textContent=slide.lead
   heading.querySelector('.first i').textContent=slide.accent
   heading.querySelector('.second i').textContent=slide.verb
@@ -53,7 +52,7 @@ if($('#scene')){
    heading.classList.add('out-of-view')
    void heading.offsetWidth
    heading.classList.remove('out-of-view')
-   for(const el of [text.querySelector('.label'),text.querySelector('p')])el.animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:650,easing:'ease-out'})
+   text.querySelector('p').animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:650,easing:'ease-out'})
   }
   schedule()
  }
